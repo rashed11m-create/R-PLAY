@@ -2,99 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080a0d">
-<title>R PLAY 11.0 | G63 2027</title>
+<title>R PLAY 20.0 | ULTIMATE EDITION</title>
 <style>
+:root{
+ --gold:#c9a66c;--bg:#080b0f;--panel:#151b22;
+ --line:#303943;--muted:#929ba5;--green:#42d392;
+ --red:#ef5656;--orange:#f2a94a
+}
 *{box-sizing:border-box}
-:root{--gold:#c9a66c;--bg:#090c10;--panel:#151a20;--line:#303840}
-body{margin:0;background:var(--bg);color:#eee;font-family:Arial,sans-serif}
-button,select,input{font:inherit}
+body{margin:0;background:var(--bg);color:#f4f4f4;font-family:Arial,sans-serif}
+button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
-header{height:54px;background:#10151b;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:21px;font-weight:900;letter-spacing:5px}
+header{
+ height:58px;background:#10161c;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 16px;position:sticky;top:0;z-index:10
+}
+.logo{font-weight:900;letter-spacing:5px;font-size:21px}
 .logo span{color:var(--gold)}
-.status{font-size:11px;color:#aaa;display:flex;gap:16px}
-.layout{display:flex;min-height:calc(100vh - 98px)}
-nav{width:73px;background:#10151b;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:13px 6px;gap:9px}
-nav button{width:49px;height:47px;border:1px solid var(--line);background:#1b2229;border-radius:11px;font-size:18px}
-nav button.active{color:var(--gold);border-color:var(--gold)}
-main{flex:1;min-width:0;padding:18px;overflow:auto}
+.status{display:flex;gap:12px;color:#aaa;font-size:10px}
+.layout{display:flex;min-height:calc(100vh - 102px)}
+nav{
+ width:65px;flex-shrink:0;background:#10161c;border-right:1px solid var(--line);
+ display:flex;flex-direction:column;align-items:center;padding:10px 5px;gap:8px
+}
+nav button{
+ width:49px;height:45px;border:1px solid var(--line);border-radius:10px;
+ background:#1a222a;font-size:18px
+}
+nav button.active{color:var(--gold);border-color:var(--gold);background:#29251f}
+main{flex:1;min-width:0;padding:17px;overflow:auto}
 .page{display:none}.page.active{display:block}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.heading h2{font-size:18px;letter-spacing:3px;margin:0}
-.heading small{color:#999;letter-spacing:2px}
-.panel{background:linear-gradient(145deg,#1a2027,#101419);border:1px solid var(--line);border-radius:14px;padding:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr 250px;gap:13px}
-.gtitle{text-align:center;color:#aaa;font-size:11px;letter-spacing:3px}
-.gauge{width:100%;max-width:340px;display:block;margin:auto}
-.arc{fill:none;stroke:#303840;stroke-width:13}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:8px}
+.heading h2{font-size:17px;letter-spacing:2px;margin:0}
+.heading small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.panel{
+ background:linear-gradient(145deg,#1a222a,#10151a);
+ border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:12px
+}
+.gold{
+ background:var(--gold);color:#111;border:0;border-radius:7px;
+ padding:13px;font-weight:bold;letter-spacing:1px
+}
+.darkbtn{
+ background:#202932;border:1px solid #46515c;border-radius:7px;
+ padding:11px 13px
+}
+.gold,.darkbtn{cursor:pointer}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.ctrl{
+ padding:12px 5px;background:#1d252d;border:1px solid #3b4650;
+ border-radius:8px;font-size:10px;letter-spacing:1px
+}
+.ctrl.active{border-color:var(--gold);color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.card{padding:13px;background:#171e25;border:1px solid var(--line);border-radius:10px}
+.card small{font-size:9px;color:var(--muted);letter-spacing:2px}
+.card strong{display:block;margin-top:8px;font-size:15px}
+.metric{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:11px 0;border-bottom:1px solid var(--line);
+ font-size:11px;color:#aab2ba
+}
+.metric b{color:#fff}
+.row{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:14px 0;border-bottom:1px solid var(--line);font-size:12px;gap:10px
+}
+.switch{
+ background:#202932;border:1px solid #48535d;border-radius:7px;
+ padding:9px 13px;min-width:55px
+}
+.switch.on{border-color:var(--gold);color:var(--gold)}
+.gears{display:flex;gap:5px;margin:12px 0}
+.gears button{
+ flex:1;padding:12px 0;background:#10161b;border:1px solid #414b55;
+ border-radius:7px;color:#aaa
+}
+.gears button.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.gauge{width:100%;max-width:330px;display:block;margin:auto}
+.arc{fill:none;stroke:#303943;stroke-width:13}
 .activearc{fill:none;stroke:var(--gold);stroke-width:13;stroke-linecap:round}
-.tick{stroke:#87909a;stroke-width:2}
-.label{fill:#ccc;font-size:12px;text-anchor:middle}
-.value{fill:white;font-size:42px;font-weight:bold;text-anchor:middle}
-.unit{fill:#aaa;font-size:11px;text-anchor:middle}
+.tick{stroke:#89939d;stroke-width:2}
+.label{fill:#ddd;font-size:11px;text-anchor:middle}
+.value{fill:white;font-size:39px;font-weight:bold;text-anchor:middle}
+.unit{fill:#aaa;font-size:10px;text-anchor:middle}
 .needle{stroke:var(--gold);stroke-width:4;stroke-linecap:round}
 .dot{fill:var(--gold)}
-.caption{text-align:center;color:#aaa;font-size:11px;letter-spacing:2px}
-.caption strong{display:block;color:white;font-size:18px;margin-top:5px}
-.info{display:flex;flex-direction:column;gap:12px}
-.gears{display:flex;gap:5px;margin:13px 0}
-.gears button{flex:1;padding:12px 0;background:#10151a;border:1px solid #424a52;border-radius:7px;color:#aaa}
-.gears button.active{background:var(--gold);color:#111;border-color:var(--gold)}
-.gold{width:100%;padding:13px;background:var(--gold);color:#111;border:0;border-radius:7px;font-weight:bold;letter-spacing:2px}
-.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;color:#aaa}
-.metric b{color:#fff}
-.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:13px}
-.ctrl{padding:13px 6px;background:#1b2229;border:1px solid #39414a;border-radius:8px;font-size:11px;letter-spacing:1px}
-.ctrl.active{color:var(--gold);border-color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
-.card{background:#171e24;border:1px solid var(--line);border-radius:10px;padding:14px}
-.card small{color:#999;letter-spacing:2px;font-size:10px}
-.card strong{display:block;margin-top:7px;font-size:18px}
-.hero{min-height:340px;border:1px solid var(--line);border-radius:15px;background:radial-gradient(ellipse,#383129,#151b21 65%,#0b0e12);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.hero h1{font-size:clamp(35px,7vw,68px);letter-spacing:9px;margin:10px}
-.hero p{color:#aaa;letter-spacing:4px;font-size:11px}
-.car{font-size:95px;margin:15px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}
-.switch{padding:10px 14px;background:#1a2229;border:1px solid #4b545d;border-radius:7px}
-.switch.on{color:var(--gold);border-color:var(--gold)}
-.footer{height:44px;background:#10151b;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 16px;color:#999;font-size:10px;letter-spacing:2px}
-select{background:#1b2229;color:white;border:1px solid #555;padding:9px;border-radius:6px}
+.gtitle{text-align:center;color:#aab2ba;font-size:10px;letter-spacing:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr 245px;gap:10px}
+.info{display:flex;flex-direction:column;gap:10px}
+.hero{
+ min-height:330px;border:1px solid var(--line);border-radius:15px;
+ background:radial-gradient(ellipse,#39332b,#151c22 65%,#0b0e12);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center
+}
+.hero h1{font-size:clamp(35px,7vw,65px);letter-spacing:8px;margin:15px 0}
+.hero p{color:#aaa;font-size:10px;letter-spacing:3px}
+.car{font-size:90px;margin:12px}
+.warning{color:var(--gold);font-size:10px;line-height:1.6}
+.footer{
+ height:44px;background:#10161c;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ padding:0 12px;color:#929ba5;font-size:9px;letter-spacing:1px
+}
 input[type=range]{width:100%;accent-color:var(--gold)}
-.warning{font-size:11px;color:#c9a66c;line-height:1.6}
+select{background:#202932;color:white;border:1px solid #56616b;padding:9px;border-radius:6px}
 .camera{
- position:relative;width:100%;max-width:650px;margin:auto;
- height:310px;border:2px solid #414b55;border-radius:15px;
- overflow:hidden;background:linear-gradient(#202b32 0 45%,#10161b 45% 100%);
+ position:relative;width:100%;height:340px;max-width:750px;margin:auto;
+ overflow:hidden;border:1px solid #505b66;border-radius:13px;
+ background:radial-gradient(ellipse,#35434b,#11171d 75%)
 }
-.camera:before{
- content:"";position:absolute;left:28%;right:28%;top:28%;bottom:4%;
- border:2px solid #777;border-radius:42% 42% 20% 20%;
- background:linear-gradient(90deg,#252c32,#101418 50%,#252c32);
+.camera video{width:100%;height:100%;object-fit:cover;display:none}
+.camera.live video{display:block}
+.camera.live .camera-scene{display:none}
+.camera-scene{
+ position:absolute;inset:0;overflow:hidden;
+ background:linear-gradient(#35434b 0 48%,#171d22 48% 100%)
 }
-.road{position:absolute;left:48%;top:45%;width:4%;height:55%;background:#a5a5a5;opacity:.18;transform:perspective(100px) rotateX(10deg)}
-.car-top{position:absolute;left:39%;top:35%;width:22%;height:38%;border:3px solid var(--gold);border-radius:38% 38% 20% 20%;background:#202a30;box-shadow:0 0 20px #c9a66c66}
-.sensor{position:absolute;width:11px;height:11px;border-radius:50%;background:#c9a66c;box-shadow:0 0 12px var(--gold);animation:pulse 1.5s infinite}
-.s1{left:24%;top:25%}.s2{left:70%;top:25%}.s3{left:24%;top:76%}.s4{left:70%;top:76%}
-@keyframes pulse{50%{opacity:.3}}
-.camera-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#ddd;font-size:11px;letter-spacing:3px}
-.night{
- height:290px;border:1px solid #313a43;border-radius:12px;
- background:radial-gradient(ellipse at 50% 65%,#4a574a,#18251f 45%,#080d0b 80%);
- position:relative;overflow:hidden;
+.scene-road{
+ position:absolute;left:34%;right:34%;top:35%;bottom:0;
+ background:linear-gradient(90deg,#343b41,#171d22 50%,#343b41);
+ clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)
 }
-.night:after{content:"";position:absolute;left:35%;right:35%;bottom:0;height:65%;border:2px solid #8da18a;border-radius:45% 45% 0 0;background:#17211b}
-.night-label{position:absolute;top:14px;left:14px;color:#b9d4b6;font-size:11px;letter-spacing:3px}
-@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.info{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
-@media(max-width:560px){
- header{padding:0 9px}.status{gap:7px;font-size:9px}
- nav{width:53px;padding:9px 4px}nav button{width:43px;height:43px}
- main{padding:11px}.grid{grid-template-columns:1fr}
+.scene-car{
+ position:absolute;left:39%;top:35%;width:22%;height:43%;
+ border:2px solid var(--gold);border-radius:35% 35% 17% 17%;
+ background:linear-gradient(90deg,#27323a,#10161b,#27323a);
+ box-shadow:0 0 20px #c9a66c66
+}
+.scene-window{
+ position:absolute;left:15%;right:15%;top:20%;height:38%;
+ border:1px solid #82909a;border-radius:30% 30% 10% 10%;
+ background:#263944
+}
+.scene-line{
+ position:absolute;bottom:0;width:2px;height:65%;background:#e2d1a6;
+ opacity:.45
+}
+.scene-line.one{left:25%}.scene-line.two{right:25%}
+.camera-overlay{
+ position:absolute;inset:0;pointer-events:none;
+ border:1px solid #ffffff18
+}
+.camera-top{
+ position:absolute;top:10px;left:10px;background:#080d10c9;
+ padding:8px;border-radius:5px;font-size:10px;letter-spacing:2px
+}
+.camera-bottom{
+ position:absolute;bottom:10px;left:10px;right:10px;
+ display:flex;justify-content:space-between;gap:8px;
+ color:white;font-size:10px;text-shadow:0 1px 4px #000
+}
+.camera-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.camera-controls button{flex:1;min-width:65px}
+.sensorbar{height:9px;border-radius:10px;background:#303943;overflow:hidden;margin:10px 0}
+.sensorfill{height:100%;width:75%;background:var(--green);transition:.2s}
+.seat{
+ padding:25px 10px;text-align:center;border:1px solid var(--line);
+ border-radius:10px;background:#1a2229
+}
+.seat .icon{font-size:35px}
+.nightview{
+ height:270px;border-radius:12px;
+ background:radial-gradient(ellipse at 50% 70%,#53624b,#18241e 50%,#080d0b);
+ position:relative;overflow:hidden
+}
+.nightview:after{
+ content:"";position:absolute;left:35%;right:35%;bottom:0;height:60%;
+ border:2px solid #8da18a;border-radius:45% 45% 0 0;background:#17211b
+}
+.media-disc{
+ width:140px;height:140px;border-radius:50%;margin:15px auto;
+ border:10px solid #303943;background:radial-gradient(circle,#c9a66c 0 8%,#1b2229 9% 100%);
+ box-shadow:0 0 25px #c9a66c33
+}
+#toast{
+ position:fixed;bottom:60px;left:50%;transform:translateX(-50%);
+ background:#242e36;border:1px solid var(--gold);border-radius:8px;
+ padding:12px 17px;font-size:12px;display:none;z-index:30
+}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.info{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+ header{padding:0 9px}.status{gap:6px;font-size:8px}
+ nav{width:53px;padding:8px 3px;gap:7px}
+ nav button{width:43px;height:42px;font-size:16px}
+ main{padding:10px}.grid{grid-template-columns:1fr}
  .info{grid-column:auto;display:flex}
  .controls{grid-template-columns:repeat(2,1fr)}
  .cards{grid-template-columns:1fr 1fr}
- .heading h2{font-size:14px}.footer{font-size:8px;padding:0 7px}
+ .heading h2{font-size:13px}.camera{height:270px}
+ .footer{font-size:7px;padding:0 5px}
 }
 </style>
 </head>
@@ -102,7 +202,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 <header>
  <div class="logo">R <span>PLAY</span></div>
  <div class="status">
-  <span id="clock">--:--</span><span>G 63 AMG</span><span>2027</span>
+  <span id="clock">--:--</span>
+  <span>G 63 AMG</span><span>2027</span>
  </div>
 </header>
 <div class="layout">
@@ -113,24 +214,32 @@ input[type=range]{width:100%;accent-color:var(--gold)}
  <button onclick="go('camera',this)">▣</button>
  <button onclick="go('night',this)">◐</button>
  <button onclick="go('climate',this)">❄</button>
+ <button onclick="go('seats',this)">♙</button>
  <button onclick="go('lights',this)">☼</button>
  <button onclick="go('media',this)">♫</button>
+ <button onclick="go('navigation',this)">⌖</button>
  <button onclick="go('settings',this)">⚙</button>
 </nav>
 <main>
 <section class="page active" id="home">
- <div class="heading"><h2>WELCOME TO R PLAY</h2><small>VERSION 11.0</small></div>
+ <div class="heading"><h2>WELCOME TO R PLAY</h2><small>ULTIMATE EDITION</small></div>
  <div class="hero">
   <p>THE ULTIMATE DIGITAL EXPERIENCE</p>
   <h1>G-CLASS</h1>
   <div class="car">🚙</div>
-  <p>G 63 AMG · 2027</p>
-  <button class="gold" style="max-width:210px" onclick="go('dash',document.querySelectorAll('nav button')[1])">ENTER COCKPIT →</button>
+  <p>G 63 AMG · MODEL YEAR 2027</p>
+  <button class="gold" onclick="go('dash',document.querySelectorAll('nav button')[1])">ENTER COCKPIT →</button>
  </div>
  <div class="cards">
   <div class="card"><small>ENGINE</small><strong>V8 BITURBO</strong></div>
   <div class="card"><small>MODEL</small><strong>G 63 AMG</strong></div>
-  <div class="card"><small>YEAR</small><strong>2027</strong></div>
+  <div class="card"><small>SOFTWARE</small><strong>20.0</strong></div>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <div class="gtitle">SYSTEM OVERVIEW</div>
+  <div class="metric"><span>ENGINE STATUS</span><b id="homeEngine">OFF</b></div>
+  <div class="metric"><span>DRIVE MODE</span><b id="homeMode">COMFORT</b></div>
+  <div class="metric"><span>CAMERA</span><b id="homeCamera">NOT CONNECTED</b></div>
  </div>
 </section>
 <section class="page" id="dash">
@@ -147,7 +256,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <text id="speedValue" class="value" x="150" y="151">0</text>
     <text class="unit" x="150" y="174">KM/H</text>
    </svg>
-   <div class="caption">VEHICLE SPEED<strong id="speedText">0 KM/H</strong></div>
+   <div class="gtitle">VEHICLE SPEED <b id="speedText">0 KM/H</b></div>
   </div>
   <div class="panel">
    <div class="gtitle">ENGINE RPM</div>
@@ -160,19 +269,19 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <text id="rpmValue" class="value" x="150" y="151">0.0</text>
     <text class="unit" x="150" y="174">X1000 RPM</text>
    </svg>
-   <div class="caption">ENGINE SPEED<strong id="rpmText">0 RPM</strong></div>
+   <div class="gtitle">ENGINE SPEED <b id="rpmText">0 RPM</b></div>
   </div>
   <div class="info">
    <div class="panel">
     <div class="gtitle">TRANSMISSION</div>
-    <div class="gears" style="display:flex;gap:5px;margin:14px 0">
-     <button class="gear active" onclick="setGear('P',this)">P</button>
-     <button class="gear" onclick="setGear('R',this)">R</button>
-     <button class="gear" onclick="setGear('N',this)">N</button>
-     <button class="gear" onclick="setGear('D',this)">D</button>
+    <div class="gears">
+     <button class="gear active" onclick="setGear('P')">P</button>
+     <button class="gear" onclick="setGear('R')">R</button>
+     <button class="gear" onclick="setGear('N')">N</button>
+     <button class="gear" onclick="setGear('D')">D</button>
     </div>
     <div class="metric"><span>GEAR</span><b id="gearText">P</b></div>
-    <button class="gold" id="engineBtn" onclick="toggleEngine()">START ENGINE</button>
+    <button class="gold" style="width:100%" onclick="toggleEngine()" id="engineBtn">START ENGINE</button>
    </div>
    <div class="panel">
     <div class="gtitle">VEHICLE STATUS</div>
@@ -201,48 +310,73 @@ input[type=range]{width:100%;accent-color:var(--gold)}
  </div>
 </section>
 <section class="page" id="vehicle">
- <div class="heading"><h2>VEHICLE SYSTEMS</h2><small>G 63 AMG</small></div>
- <div class="panel" id="vehiclePanel">
-  <div class="row"><span>4MATIC ALL-WHEEL DRIVE</span><button class="switch on" onclick="switcher(this)">ON</button></div>
-  <div class="row"><span>ESP STABILITY CONTROL</span><button class="switch on" onclick="switcher(this)">ON</button></div>
-  <div class="row"><span>DIFFERENTIAL LOCK</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>PARKING BRAKE</span><button class="switch on" onclick="switcher(this)">ON</button></div>
-  <div class="row"><span>PARKING SENSORS</span><button class="switch on" onclick="switcher(this)">ON</button></div>
-  <div class="row"><span>START/STOP SYSTEM</span><button class="switch on" onclick="switcher(this)">ON</button></div>
-  <p class="warning">R PLAY simulation only. Controls do not operate a real vehicle.</p>
+ <div class="heading"><h2>VEHICLE SYSTEMS</h2><small>CONTROL CENTER</small></div>
+ <div class="panel">
+  <div class="row">4MATIC ALL-WHEEL DRIVE <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">ESP STABILITY CONTROL <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">FRONT DIFFERENTIAL LOCK <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">CENTER DIFFERENTIAL LOCK <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">REAR DIFFERENTIAL LOCK <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">PARKING BRAKE <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">PARKING SENSORS <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">START/STOP SYSTEM <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">HILL START ASSIST <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <p class="warning">Interactive demonstration only. These controls do not operate a real vehicle.</p>
  </div>
 </section>
 <section class="page" id="camera">
- <div class="heading"><h2>360° SURROUND VIEW</h2><small>CAMERA SIMULATION</small></div>
+ <div class="heading"><h2>CAMERA SYSTEM</h2><small>LIVE DEVICE CAMERA</small></div>
  <div class="panel">
-  <div class="camera">
-   <div class="road"></div><div class="car-top"></div>
-   <div class="sensor s1"></div><div class="sensor s2"></div>
-   <div class="sensor s3"></div><div class="sensor s4"></div>
-   <div class="camera-label">G 63 · TOP VIEW SIMULATION</div>
+  <div class="camera" id="cameraBox">
+   <div class="camera-scene">
+    <div class="scene-road"></div>
+    <div class="scene-line one"></div><div class="scene-line two"></div>
+    <div class="scene-car"><div class="scene-window"></div></div>
+   </div>
+   <video id="liveVideo" autoplay muted playsinline></video>
+   <div class="camera-overlay"></div>
+   <div class="camera-top" id="cameraLabel">CAMERA PREVIEW</div>
+   <div class="camera-bottom">
+    <span id="cameraStatus">NO LIVE CAMERA</span>
+    <span id="cameraClock">LIVE PREVIEW</span>
+   </div>
+  </div>
+  <div class="camera-controls">
+   <button class="gold" onclick="startCamera()">START CAMERA</button>
+   <button class="darkbtn" onclick="switchCamera()">SWITCH</button>
+   <button class="darkbtn" onclick="stopCamera()">STOP</button>
   </div>
   <div class="controls">
-   <button class="ctrl active" onclick="cameraView('TOP VIEW',this)">TOP VIEW</button>
-   <button class="ctrl" onclick="cameraView('FRONT VIEW',this)">FRONT VIEW</button>
-   <button class="ctrl" onclick="cameraView('REAR VIEW',this)">REAR VIEW</button>
-   <button class="ctrl" onclick="cameraView('SIDE VIEW',this)">SIDE VIEW</button>
+   <button class="ctrl active" onclick="cameraView('TOP VIEW',this)">TOP</button>
+   <button class="ctrl" onclick="cameraView('FRONT VIEW',this)">FRONT</button>
+   <button class="ctrl" onclick="cameraView('REAR VIEW',this)">REAR</button>
+   <button class="ctrl" onclick="cameraView('SIDE VIEW',this)">SIDE</button>
   </div>
-  <p class="warning" id="cameraStatus">TOP VIEW ACTIVE · VISUAL DEMO</p>
+  <div class="metric"><span>CAMERA SOURCE</span><b id="cameraSource">DEVICE CAMERA</b></div>
+  <p class="warning">This accesses a camera on your device when permission is granted. It does not connect to the original G-Class cameras. The view buttons label the selected view; they do not create additional camera feeds.</p>
+ </div>
+ <div class="panel">
+  <div class="gtitle">PARKING ASSIST SIMULATION</div>
+  <div class="metric"><span>SIMULATED OBSTACLE DISTANCE</span><b id="distanceValue">150 CM</b></div>
+  <input type="range" min="10" max="200" value="150" oninput="setDistance(this.value)">
+  <div class="sensorbar"><div class="sensorfill" id="sensorFill"></div></div>
+  <div class="metric"><span>WARNING STATUS</span><b id="distanceStatus">SAFE</b></div>
+  <p class="warning">Distance slider is a simulation. No physical parking sensor is connected.</p>
  </div>
 </section>
 <section class="page" id="night">
- <div class="heading"><h2>NIGHT VISION</h2><small>VISION ASSIST DEMO</small></div>
+ <div class="heading"><h2>NIGHT VISION</h2><small>VISION ASSIST</small></div>
  <div class="panel">
-  <div class="night"><div class="night-label">NIGHT VISION · SIMULATION</div></div>
-  <p class="warning">Decorative night-vision simulation. No real camera or thermal sensor is connected.</p>
+  <div class="nightview"></div>
+  <p class="warning">Decorative night-vision effect. No thermal camera is connected.</p>
  </div>
 </section>
 <section class="page" id="climate">
  <div class="heading"><h2>CLIMATE CONTROL</h2><small>AIR CONDITIONING</small></div>
  <div class="panel" style="text-align:center">
-  <p class="gtitle">CABIN TEMPERATURE</p>
+  <div class="gtitle">CABIN TEMPERATURE</div>
   <div style="font-size:60px;color:var(--gold)" id="tempSetting">22°</div>
-  <input type="range" min="16" max="30" value="22" oninput="setTemp(this.value)">
+  <input id="tempSlider" type="range" min="16" max="30" value="22" oninput="setTemp(this.value)">
   <div class="controls">
    <button class="ctrl" onclick="adjustTemp(-1)">－ TEMP</button>
    <button class="ctrl" onclick="adjustTemp(1)">＋ TEMP</button>
@@ -251,36 +385,78 @@ input[type=range]{width:100%;accent-color:var(--gold)}
    <button class="ctrl" onclick="fan('AUTO')">AUTO</button>
    <button class="ctrl" onclick="fan('MAX')">MAX COOL</button>
   </div>
-  <p class="warning" id="fanStatus">FAN: AUTO</p>
+  <div class="metric"><span>FAN MODE</span><b id="fanStatus">AUTO</b></div>
+  <div class="row">A/C <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">AUTO CLIMATE <button class="switch on" onclick="switcher(this)">ON</button></div>
+  <div class="row">REAR CLIMATE <button class="switch" onclick="switcher(this)">OFF</button></div>
+ </div>
+</section>
+<section class="page" id="seats">
+ <div class="heading"><h2>SEAT COMFORT</h2><small>SEAT CONTROLS DEMO</small></div>
+ <div class="cards">
+  <div class="seat"><div class="icon">💺</div><h3>DRIVER</h3><button class="ctrl" onclick="toast('Driver seat heating simulation ON')">HEAT</button><button class="ctrl" onclick="toast('Driver seat ventilation simulation ON')">VENT</button></div>
+  <div class="seat"><div class="icon">💺</div><h3>PASSENGER</h3><button class="ctrl" onclick="toast('Passenger seat heating simulation ON')">HEAT</button><button class="ctrl" onclick="toast('Passenger seat ventilation simulation ON')">VENT</button></div>
+ </div>
+ <div class="panel" style="margin-top:12px">
+  <div class="gtitle">SEAT SETTINGS</div>
+  <div class="row">DRIVER MEMORY <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">PASSENGER MEMORY <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <p class="warning">Seat functions are interface simulations and are not connected to vehicle hardware.</p>
  </div>
 </section>
 <section class="page" id="lights">
- <div class="heading"><h2>LIGHTING SYSTEM</h2><small>EXTERIOR LIGHTS DEMO</small></div>
+ <div class="heading"><h2>LIGHTING SYSTEM</h2><small>EXTERIOR & INTERIOR</small></div>
  <div class="panel">
-  <div class="row"><span>LOW BEAM</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>HIGH BEAM</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>FOG LIGHTS</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>HAZARD LIGHTS</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>LEFT INDICATOR</span><button class="switch" onclick="switcher(this)">OFF</button></div>
-  <div class="row"><span>RIGHT INDICATOR</span><button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">LOW BEAM <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">HIGH BEAM <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">FOG LIGHTS <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">HAZARD LIGHTS <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">LEFT INDICATOR <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">RIGHT INDICATOR <button class="switch" onclick="switcher(this)">OFF</button></div>
+  <div class="row">WELCOME LIGHTS <button class="switch" onclick="switcher(this)">OFF</button></div>
+ </div>
+ <div class="panel">
+  <div class="gtitle">AMBIENT LIGHTING</div>
+  <div class="row">COLOR
+   <select onchange="theme(this.value)">
+    <option value="#c9a66c">AMG GOLD</option>
+    <option value="#55aaff">ICE BLUE</option>
+    <option value="#e34d4d">RED</option>
+    <option value="#b58aff">PURPLE</option>
+    <option value="#55c995">GREEN</option>
+    <option value="#ffffff">WHITE</option>
+   </select>
+  </div>
+  <input type="range" min="0" max="100" value="75" oninput="document.getElementById('brightness').textContent=this.value+'%'">
+  <div class="metric"><span>BRIGHTNESS</span><b id="brightness">75%</b></div>
  </div>
 </section>
 <section class="page" id="media">
  <div class="heading"><h2>MEDIA CENTER</h2><small>R PLAY AUDIO</small></div>
- <div class="panel" style="text-align:center;padding:45px 15px">
-  <div style="font-size:65px;color:var(--gold)">♫</div>
+ <div class="panel" style="text-align:center;padding:30px">
+  <div class="media-disc"></div>
   <h2>R PLAY MEDIA</h2>
   <p style="color:#aaa">DIGITAL AUDIO EXPERIENCE</p>
-  <button class="gold" onclick="media('PLAYING')">▶ PLAY</button>
-  <br><br>
-  <button class="switch" onclick="media('PAUSED')">Ⅱ PAUSE</button>
-  <p class="warning" id="mediaStatus">READY</p>
+  <input id="audioFile" type="file" accept="audio/*">
+  <audio id="audioPlayer" controls style="width:100%;margin-top:15px"></audio>
+  <p class="warning">Choose an audio file from your device to play it here.</p>
+ </div>
+</section>
+<section class="page" id="navigation">
+ <div class="heading"><h2>NAVIGATION</h2><small>MAP CENTER</small></div>
+ <div class="panel">
+  <div class="gtitle">LOCATION SERVICES</div>
+  <button class="gold" style="width:100%;margin:12px 0" onclick="getLocation()">GET MY LOCATION</button>
+  <div class="metric"><span>LATITUDE</span><b id="latitude">--</b></div>
+  <div class="metric"><span>LONGITUDE</span><b id="longitude">--</b></div>
+  <div class="metric"><span>LOCATION STATUS</span><b id="locationStatus">NOT REQUESTED</b></div>
+  <p class="warning">Location is requested only after you press the button and grant browser permission. This is not connected to the car's factory navigation.</p>
  </div>
 </section>
 <section class="page" id="settings">
- <div class="heading"><h2>SYSTEM SETTINGS</h2><small>R PLAY 11.0</small></div>
+ <div class="heading"><h2>SYSTEM SETTINGS</h2><small>R PLAY 20.0</small></div>
  <div class="panel">
-  <div class="row"><span>AMBIENT COLOR</span>
+  <div class="row">AMBIENT COLOR
    <select onchange="theme(this.value)">
     <option value="#c9a66c">AMG GOLD</option>
     <option value="#55aaff">ICE BLUE</option>
@@ -289,43 +465,47 @@ input[type=range]{width:100%;accent-color:var(--gold)}
     <option value="#55c995">GREEN</option>
    </select>
   </div>
-  <div class="row"><span>VEHICLE</span><b>G 63 AMG</b></div>
-  <div class="row"><span>MODEL YEAR</span><b>2027</b></div>
-  <div class="row"><span>SOFTWARE</span><b>R PLAY 11.0</b></div>
+  <div class="row">VEHICLE <b>G 63 AMG</b></div>
+  <div class="row">MODEL YEAR <b>2027</b></div>
+  <div class="row">SOFTWARE <b>R PLAY 20.0</b></div>
+  <div class="row">EDITION <b>ULTIMATE</b></div>
+  <button class="darkbtn" style="width:100%;margin-top:15px" onclick="resetCar()">RESET SIMULATION</button>
  </div>
 </section>
 </main>
 </div>
 <footer class="footer">
- <span>R PLAY DIGITAL COCKPIT</span>
- <span>G 63 AMG · 2027</span>
- <span>SIMULATION</span>
+ <span>R PLAY ULTIMATE</span><span>G 63 AMG · 2027</span><span>SIMULATION</span>
 </footer>
+<div id="toast"></div>
 <script>
 let speed=0,rpm=0,engine=false,gear='P',fuel=78;
 let doors=false,belt=true,mode='COMFORT';
+let cameraStream=null,cameraFacing='environment';
+let toastTimer=null;
 function go(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+ const page=document.getElementById(id);
+ if(page)page.classList.add('active');
  document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));
  if(btn)btn.classList.add('active');
 }
 function point(angle){
- let r=angle*Math.PI/180;
+ const r=angle*Math.PI/180;
  return{x:150+100*Math.cos(r),y:190+100*Math.sin(r)};
 }
 function drawTicks(id,max,step){
- let g=document.getElementById(id);
+ const g=document.getElementById(id);
  for(let i=0;i<=max;i++){
-  let a=(180+i/max*180)*Math.PI/180;
-  let l=document.createElementNS('http://www.w3.org/2000/svg','line');
-  l.setAttribute('x1',150+78*Math.cos(a));
-  l.setAttribute('y1',190+78*Math.sin(a));
-  l.setAttribute('x2',150+91*Math.cos(a));
-  l.setAttribute('y2',190+91*Math.sin(a));
-  l.setAttribute('class','tick');g.appendChild(l);
+  const a=(180+i/max*180)*Math.PI/180;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',150+78*Math.cos(a));
+  line.setAttribute('y1',190+78*Math.sin(a));
+  line.setAttribute('x2',150+91*Math.cos(a));
+  line.setAttribute('y2',190+91*Math.sin(a));
+  line.setAttribute('class','tick');g.appendChild(line);
   if(i%step===0){
-   let t=document.createElementNS('http://www.w3.org/2000/svg','text');
+   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
    t.setAttribute('x',150+62*Math.cos(a));
    t.setAttribute('y',195+62*Math.sin(a));
    t.setAttribute('class','label');
@@ -337,7 +517,7 @@ function drawTicks(id,max,step){
 drawTicks('speedTicks',12,2);
 drawTicks('rpmTicks',8,1);
 function setNeedle(id,v,max){
- let p=point(180+Math.max(0,Math.min(v,max))/max*180);
+ const p=point(180+Math.max(0,Math.min(v,max))/max*180);
  document.getElementById(id).setAttribute('x2',p.x);
  document.getElementById(id).setAttribute('y2',p.y);
 }
@@ -355,26 +535,30 @@ function update(){
  document.getElementById('engineBtn').textContent=engine?'STOP ENGINE':'START ENGINE';
  document.getElementById('fuelText').textContent=Math.round(fuel)+'%';
  document.getElementById('tempText').textContent=engine?'90°C':'70°C';
+ document.getElementById('homeEngine').textContent=engine?'RUNNING':'OFF';
+ document.getElementById('homeMode').textContent=mode;
 }
-function sound(f){
+function sound(freq){
  try{
-  let c=new(window.AudioContext||window.webkitAudioContext)();
-  let o=c.createOscillator(),g=c.createGain();
-  o.type='sawtooth';o.frequency.value=f;
-  g.gain.setValueAtTime(.07,c.currentTime);
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const o=c.createOscillator(),g=c.createGain();
+  o.type='sawtooth';o.frequency.value=freq;
+  g.gain.setValueAtTime(.06,c.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);
   o.connect(g);g.connect(c.destination);
   o.start();o.stop(c.currentTime+.3);
+  o.onended=()=>c.close();
  }catch(e){}
 }
 function toggleEngine(){
  engine=!engine;
  if(!engine){speed=0;gear='P';updateGear()}
  update();sound(engine?110:65);
+ toast(engine?'ENGINE STARTED':'ENGINE STOPPED');
 }
-function setGear(v,btn){
- if(!engine&&v!=='P'){alert('START ENGINE FIRST');return}
- if(speed>0){alert('STOP VEHICLE FIRST');return}
+function setGear(v){
+ if(!engine&&v!=='P'){toast('START ENGINE FIRST');return}
+ if(speed>0){toast('STOP VEHICLE FIRST');return}
  gear=v;updateGear();
 }
 function updateGear(){
@@ -382,8 +566,8 @@ function updateGear(){
  document.getElementById('gearText').textContent=gear;
 }
 function changeSpeed(v){
- if(!engine){alert('START ENGINE FIRST');return}
- if(gear!=='D'&&gear!=='R'){alert('SELECT D OR R');return}
+ if(!engine){toast('START ENGINE FIRST');return}
+ if(gear!=='D'&&gear!=='R'){toast('SELECT D OR R');return}
  speed=Math.max(0,Math.min(240,speed+v));
  if(v>0)fuel=Math.max(1,fuel-.2);
  update();sound(150+speed*3);
@@ -396,34 +580,125 @@ function toggleBelt(){
  belt=!belt;
  document.getElementById('beltText').textContent=belt?'FASTENED':'UNFASTENED';
 }
-function setMode(v){mode=v;document.getElementById('modeText').textContent=v}
+function setMode(v){
+ mode=v;document.getElementById('modeText').textContent=v;
+ update();toast('DRIVE MODE: '+v);
+}
 function resetCar(){
  speed=0;engine=false;gear='P';fuel=78;
- updateGear();update();
+ updateGear();update();toast('SIMULATION RESET');
 }
 function switcher(btn){
- let on=btn.textContent==='ON';
+ const on=btn.textContent.trim()==='ON';
  btn.textContent=on?'OFF':'ON';
  btn.classList.toggle('on',!on);
 }
-function cameraView(v,btn){
- document.getElementById('cameraStatus').textContent=v+' ACTIVE · VISUAL DEMO';
- document.querySelectorAll('#camera .ctrl').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
+function theme(v){document.documentElement.style.setProperty('--gold',v)}
 function setTemp(v){document.getElementById('tempSetting').textContent=v+'°'}
 function adjustTemp(v){
- let el=document.getElementById('tempSetting');
- let n=Math.max(16,Math.min(30,parseInt(el.textContent)+v));
- el.textContent=n+'°';
+ const slider=document.getElementById('tempSlider');
+ slider.value=Math.max(16,Math.min(30,Number(slider.value)+v));
+ setTemp(slider.value);
 }
-function fan(v){document.getElementById('fanStatus').textContent='FAN: '+v}
-function media(v){document.getElementById('mediaStatus').textContent=v}
-function theme(v){document.documentElement.style.setProperty('--gold',v)}
+function fan(v){document.getElementById('fanStatus').textContent=v}
+function setDistance(v){
+ const n=Number(v);
+ document.getElementById('distanceValue').textContent=n+' CM';
+ const fill=document.getElementById('sensorFill');
+ const status=document.getElementById('distanceStatus');
+ fill.style.width=(n/200*100)+'%';
+ if(n<40){
+  fill.style.background='var(--red)';status.textContent='STOP · VERY CLOSE';
+ }else if(n<80){
+  fill.style.background='var(--orange)';status.textContent='WARNING';
+ }else{
+  fill.style.background='var(--green)';status.textContent='SAFE';
+ }
+}
+function cameraView(v,btn){
+ document.querySelectorAll('#camera .ctrl').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ document.getElementById('cameraLabel').textContent=v;
+ document.getElementById('cameraStatus').textContent=
+  cameraStream?'LIVE DEVICE CAMERA · '+v:'PREVIEW MODE · '+v;
+}
+async function startCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  toast('CAMERA NOT AVAILABLE. OPEN THE HTTPS WEBSITE.');
+  return;
+ }
+ try{
+  stopCamera(false);
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{facingMode:{ideal:cameraFacing},width:{ideal:1280},height:{ideal:720}}
+  });
+  const video=document.getElementById('liveVideo');
+  video.srcObject=cameraStream;
+  await video.play();
+  document.getElementById('cameraBox').classList.add('live');
+  document.getElementById('cameraStatus').textContent='LIVE DEVICE CAMERA';
+  document.getElementById('homeCamera').textContent='DEVICE CAMERA ACTIVE';
+  document.getElementById('cameraSource').textContent='DEVICE CAMERA';
+  toast('CAMERA CONNECTED');
+ }catch(e){
+  cameraStream=null;
+  document.getElementById('cameraStatus').textContent='CAMERA ACCESS FAILED';
+  toast('ALLOW CAMERA PERMISSION IN YOUR BROWSER');
+ }
+}
+async function switchCamera(){
+ cameraFacing=cameraFacing==='environment'?'user':'environment';
+ if(cameraStream)await startCamera();
+ else toast('PRESS START CAMERA FIRST');
+}
+function stopCamera(show=true){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(t=>t.stop());
+  cameraStream=null;
+ }
+ const video=document.getElementById('liveVideo');
+ if(video)video.srcObject=null;
+ document.getElementById('cameraBox').classList.remove('live');
+ document.getElementById('cameraStatus').textContent='NO LIVE CAMERA';
+ document.getElementById('homeCamera').textContent='NOT CONNECTED';
+ if(show)toast('CAMERA STOPPED');
+}
+function getLocation(){
+ const status=document.getElementById('locationStatus');
+ if(!navigator.geolocation){status.textContent='NOT SUPPORTED';return}
+ status.textContent='REQUESTING...';
+ navigator.geolocation.getCurrentPosition(pos=>{
+  document.getElementById('latitude').textContent=pos.coords.latitude.toFixed(5);
+  document.getElementById('longitude').textContent=pos.coords.longitude.toFixed(5);
+  status.textContent='LOCATION FOUND';
+ },()=>{
+  status.textContent='PERMISSION DENIED OR UNAVAILABLE';
+ },{enableHighAccuracy:true,timeout:10000});
+}
+function toast(msg){
+ const el=document.getElementById('toast');
+ el.textContent=msg;el.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.display='none',2400);
+}
 function clock(){
- document.getElementById('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clock').textContent=
+ new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('cameraClock').textContent=
+ new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 }
-setInterval(clock,1000);clock();update();
+document.getElementById('audioFile').addEventListener('change',function(){
+ const file=this.files&&this.files[0];
+ if(file){
+  const player=document.getElementById('audioPlayer');
+  player.src=URL.createObjectURL(file);
+  player.play().catch(()=>{});
+ }
+});
+setInterval(clock,1000);
+clock();update();setDistance(150);
+window.addEventListener('beforeunload',()=>stopCamera(false));
 </script>
 </body>
 </html>
