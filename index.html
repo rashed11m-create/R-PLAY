@@ -3,368 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b10">
-<title>R PLAY | G-Class 2027</title>
+<meta name="theme-color" content="#080a0d">
+<title>R PLAY — G-Class 2027</title>
 
 <style>
-:root{
-  --bg:#080b10;
-  --panel:#111720;
-  --panel2:#18212c;
-  --line:rgba(255,255,255,.09);
-  --text:#f3f5f8;
-  --muted:#8e9aa9;
-  --gold:#c9a76a;
-  --blue:#65a9ff;
-  --radius:17px;
-}
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow:hidden;
+ background:#080a0d;
+ color:#f4f1e9;
+ font-family:Arial, sans-serif;
+ overflow:hidden;
 }
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;color:inherit}
 .app{
-  width:100vw;
-  height:100dvh;
-  min-height:540px;
-  display:grid;
-  grid-template-rows:58px 1fr 76px;
-  padding:12px;
-  gap:10px;
-  background:
-    radial-gradient(ellipse at 50% 45%,#18212b 0%,#0b1017 55%,#07090d 100%);
+ width:100vw;height:100vh;
+ padding:12px;
+ display:grid;
+ grid-template-rows:55px 1fr 65px;
+ gap:10px;
+ background:radial-gradient(ellipse at 50% 45%,#20252b,#080a0d 75%);
 }
 .topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 20px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:rgba(15,21,29,.85);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 22px;
+ border:1px solid #292d31;
+ border-radius:13px;
+ background:#111519;
+ animation:fade .7s ease;
 }
-.brand{
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:5px;
-}
-.brand span{color:var(--gold)}
-.top-center{
-  display:flex;
-  gap:25px;
-  align-items:center;
-  color:var(--muted);
-  font-size:12px;
-}
-.status{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  font-size:12px;
-  color:#c6ced8;
-}
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#69d69b;display:inline-block;
-  box-shadow:0 0 10px #69d69b;
-}
+.logo{font-size:22px;font-weight:900;letter-spacing:4px;color:#d5b77c}
+.top-center{color:#999;font-size:12px;letter-spacing:2px}
+.top-right{display:flex;gap:18px;align-items:center;font-size:13px}
 .main{
-  display:grid;
-  grid-template-columns:75px 1fr 285px;
-  gap:10px;
-  min-height:0;
+ min-height:0;
+ display:grid;
+ grid-template-columns:68px 1fr 245px;
+ gap:10px;
 }
-.sidebar{
-  border:1px solid var(--line);
-  background:rgba(15,21,29,.8);
-  border-radius:16px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding:12px 5px;
-  gap:12px;
+.sidebar,.right-panel{
+ background:#111519;
+ border:1px solid #292d31;
+ border-radius:14px;
+ padding:10px;
 }
+.sidebar{display:flex;flex-direction:column;align-items:center;gap:12px}
 .sidebtn{
-  width:48px;height:48px;
-  border:1px solid transparent;
-  background:transparent;
-  border-radius:13px;
-  color:#8d99a8;
-  font-size:19px;
-  transition:.2s;
+ width:46px;height:46px;
+ border:1px solid #30353a;
+ border-radius:12px;
+ background:#1a2025;
+ color:#aeb2b5;
+ font-size:19px;
+ transition:.25s;
 }
-.sidebtn:hover,.sidebtn.active{
-  color:var(--gold);
-  background:rgba(201,167,106,.12);
-  border-color:rgba(201,167,106,.25);
+.sidebtn.active,.sidebtn:hover{
+ color:#d9bc83;
+ border-color:#b99a61;
+ background:#29251e;
+ transform:scale(1.05);
 }
-.center{
-  min-width:0;
-  position:relative;
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 58%,rgba(72,91,111,.19),transparent 48%),
-    linear-gradient(145deg,#151d27,#0b1017 70%);
+.content{
+ min-width:0;min-height:0;
+ overflow:auto;
+ border:1px solid #292d31;
+ border-radius:14px;
+ background:linear-gradient(145deg,#151a1f,#0d1013);
+ position:relative;
 }
-.home-view{
-  height:100%;
-  padding:25px 30px;
-  display:flex;
-  flex-direction:column;
+.page{display:none;padding:25px;height:100%;overflow:auto}
+.page.active{display:block;animation:pageEnter .35s ease both}
+.page-title{
+ font-size:22px;font-weight:700;
+ letter-spacing:2px;margin-bottom:7px;
 }
-.welcome{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-}
-.eyebrow{
-  color:var(--gold);
-  letter-spacing:3px;
-  font-size:10px;
-  font-weight:bold;
-}
-h1{
-  font-size:clamp(25px,3vw,39px);
-  margin:8px 0 5px;
-  font-weight:500;
-  letter-spacing:1px;
-}
-.subtitle{color:var(--muted);font-size:12px}
-.datebox{text-align:right;color:var(--muted);font-size:12px}
-.bigtime{font-size:27px;color:white;font-weight:300;margin-bottom:5px}
-.vehicle-stage{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:180px;
-  position:relative;
-}
-.vehicle-stage:before{
-  content:"";
-  position:absolute;
-  width:70%;
-  height:35%;
-  bottom:15%;
-  border-radius:50%;
-  background:rgba(0,0,0,.65);
-  filter:blur(28px);
+.subtitle{font-size:11px;color:#858b91;letter-spacing:2px;margin-bottom:24px}
+.home-view{height:100%;display:flex;flex-direction:column}
+.welcome{display:flex;justify-content:space-between;align-items:center}
+.vehicle-area{
+ flex:1;display:flex;align-items:center;justify-content:center;
+ min-height:170px;position:relative;
 }
 .vehicle-svg{
-  width:min(88%,720px);
-  max-height:100%;
-  position:relative;
-  z-index:1;
-  filter:drop-shadow(0 22px 24px rgba(0,0,0,.55));
+ width:min(90%,650px);
+ filter:drop-shadow(0 18px 18px #000);
+ animation:vehicleReveal 1s ease both;
 }
-.vehicle-label{
-  position:absolute;
-  bottom:8px;
-  left:0;
-  right:0;
-  text-align:center;
-  letter-spacing:5px;
-  font-size:10px;
-  color:#84909d;
+.vehicle-caption{
+ position:absolute;bottom:8px;
+ color:#b5a17d;font-size:10px;letter-spacing:4px;
 }
 .home-bottom{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
 }
 .info-card{
-  padding:12px 14px;
-  background:rgba(255,255,255,.035);
-  border:1px solid var(--line);
-  border-radius:13px;
+ background:#1a2025;border:1px solid #30363b;
+ padding:15px;border-radius:12px;
+ transition:.25s;
 }
-.info-title{font-size:10px;color:var(--muted);margin-bottom:8px}
-.info-value{font-size:17px;font-weight:600}
-.info-small{font-size:10px;color:var(--muted);margin-top:4px}
-.right-panel{
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:rgba(15,21,29,.84);
-  padding:17px;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-  overflow:auto;
-}
-.panel-heading{
-  font-size:11px;
-  color:var(--muted);
-  letter-spacing:2px;
-  margin:2px 0 4px;
-}
+.info-card:hover{transform:translateY(-3px);border-color:#b99a61}
+.info-card small{color:#8e969d;font-size:10px;letter-spacing:1px}
+.info-card strong{display:block;margin-top:9px;font-size:19px}
+.right-panel{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.panel-title{font-size:11px;letter-spacing:2px;color:#b99a61;margin:7px 0}
 .weather{
-  padding:17px;
-  background:linear-gradient(140deg,#202c3a,#131b25);
-  border:1px solid var(--line);
-  border-radius:14px;
+ padding:16px;border-radius:12px;background:#1a2025;
+ border:1px solid #30363b;
 }
-.weather-main{display:flex;justify-content:space-between;align-items:center}
-.weather-temp{font-size:35px;font-weight:300}
-.weather-icon{font-size:30px}
-.weather-caption{font-size:11px;color:var(--muted);margin-top:7px}
-.quick-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-}
+.weather strong{font-size:28px;display:block;margin-top:8px}
 .quick{
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:13px 10px;
-  text-align:left;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px;background:#1a2025;border:1px solid #30363b;
+ border-radius:10px;transition:.2s;
 }
-.quick-icon{font-size:18px;margin-bottom:8px}
-.quick-name{font-size:11px}
-.quick-state{font-size:10px;color:var(--muted);margin-top:5px}
-.media-card{
-  margin-top:auto;
-  background:linear-gradient(130deg,#242b35,#141a23);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px;
-}
-.media-top{display:flex;gap:10px;align-items:center}
-.album{
-  width:42px;height:42px;border-radius:9px;
-  background:linear-gradient(135deg,#ad8a50,#262b34);
-  display:grid;place-items:center;font-size:19px;
-}
-.media-name{font-size:12px;font-weight:bold}
-.media-artist{font-size:10px;color:var(--muted);margin-top:4px}
-.media-controls{display:flex;justify-content:center;gap:24px;margin-top:15px}
-.media-controls button{background:none;border:0;font-size:17px}
-.bottom-nav{
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:rgba(15,21,29,.9);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:clamp(15px,4vw,55px);
-  padding:8px;
-}
-.navitem{
-  border:0;
-  background:transparent;
-  color:#8290a0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  min-width:54px;
-  font-size:18px;
-}
-.navitem span{font-size:9px;letter-spacing:.5px}
-.navitem.active{color:var(--gold)}
-.page{
-  display:none;
-  position:absolute;
-  inset:0;
-  padding:28px;
-  overflow:auto;
-  background:linear-gradient(145deg,#141c26,#0b1017);
-}
-.page.show{display:block}
-.page-head{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:25px;
-}
-.page-head h2{font-size:25px;font-weight:400;margin:0}
-.back{
-  border:1px solid var(--line);
-  background:#1b2530;
-  padding:10px 15px;
-  border-radius:10px;
-  font-size:11px;
+.quick:hover{border-color:#b99a61}
+.quick button{
+ border:0;background:transparent;color:#d6b77b;font-size:17px;
 }
 .grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
 }
 .tile{
-  min-height:115px;
-  background:linear-gradient(145deg,#202b38,#141b24);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:17px;
+ min-height:115px;padding:17px;
+ background:#1a2025;border:1px solid #30363b;
+ border-radius:13px;transition:.25s;
+ cursor:pointer;
 }
-.tile-icon{font-size:24px;margin-bottom:14px}
-.tile-title{font-size:13px}
-.tile-desc{font-size:10px;color:var(--muted);margin-top:6px}
+.tile:hover{transform:translateY(-3px);border-color:#b99a61}
+.tile .icon{font-size:25px;margin-bottom:15px}
+.tile strong{display:block;font-size:13px}
+.tile small{color:#8e969d;font-size:10px;display:block;margin-top:6px}
 .control{
-  background:#19222d;
-  border:1px solid var(--line);
-  padding:17px;
-  border-radius:13px;
-  margin-bottom:12px;
+ background:#1a2025;border:1px solid #30363b;
+ border-radius:13px;padding:18px;margin-bottom:12px;
 }
-.control label{display:block;font-size:12px;margin-bottom:12px}
-input[type=range]{width:100%;accent-color:var(--gold)}
-select{
-  background:#101720;color:white;border:1px solid var(--line);
-  border-radius:8px;padding:10px;width:100%;
-}
+.control label{display:block;font-size:12px;color:#c5c8ca;margin-bottom:12px}
+input[type=range]{width:100%;accent-color:#c8a76c}
+.big-number{font-size:28px;color:#d7ba83}
 .action{
-  background:rgba(201,167,106,.13);
-  border:1px solid rgba(201,167,106,.35);
-  color:#e8c98f;padding:11px 15px;border-radius:10px;
-  margin:4px;font-size:11px;
+ border:1px solid #a58a5a;background:#29251e;
+ padding:12px 18px;border-radius:9px;
+ color:#e0c28b;margin:5px;
+ transition:.2s;
 }
-.action.selected{background:var(--gold);color:#111}
-.big-number{font-size:35px;font-weight:300}
-.muted{color:var(--muted);font-size:12px}
-.mapbox{
-  height:300px;border-radius:15px;
-  border:1px solid var(--line);
-  background:
-    linear-gradient(35deg,transparent 48%,#293847 49%,#293847 51%,transparent 52%),
-    linear-gradient(120deg,transparent 48%,#263442 49%,#263442 51%,transparent 52%),
-    #111a24;
-  display:grid;place-items:center;
-  color:#aeb9c6;text-align:center;
+.action:active{transform:scale(.93)}
+.music-box{
+ text-align:center;padding:35px 15px;
+ background:linear-gradient(140deg,#252b30,#111519);
+ border:1px solid #343a40;border-radius:16px;
 }
-.phone-number{
-  font-size:25px;letter-spacing:4px;
-  padding:20px;background:#111923;border-radius:12px;
-  margin-bottom:15px;min-height:70px;
+.album{
+ width:145px;height:145px;margin:10px auto 25px;
+ border-radius:15px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:60px;
+ background:linear-gradient(145deg,#403a2e,#17191b);
+ border:1px solid #a88d5e;
 }
-.keypad{
-  display:grid;grid-template-columns:repeat(3,70px);
-  gap:9px;justify-content:center;
+.bottom{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ background:#111519;border:1px solid #292d31;border-radius:13px;
+ padding:7px;
 }
-.keypad button{
-  height:55px;border-radius:50%;
-  background:#202b37;border:1px solid var(--line);font-size:18px;
+.navitem{
+ min-width:90px;height:45px;
+ border:1px solid transparent;border-radius:9px;
+ background:transparent;color:#90979d;font-size:11px;
+ transition:.2s;
+}
+.navitem.active,.navitem:hover{
+ color:#d9bc83;background:#29251e;border-color:#74603e;
 }
 .toast{
-  position:fixed;bottom:100px;left:50%;
-  transform:translateX(-50%);
-  background:#e5c58d;color:#111;
-  padding:11px 18px;border-radius:20px;
-  font-size:12px;display:none;z-index:20;
+ position:fixed;bottom:90px;left:50%;
+ transform:translateX(-50%);
+ background:#d1b27a;color:#111;
+ padding:12px 20px;border-radius:9px;
+ display:none;z-index:10;font-size:12px;
 }
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(12px) scale(.99)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes vehicleReveal{
+ from{opacity:0;transform:translateY(20px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
 @media(max-width:850px){
-  .app{padding:6px;gap:6px;grid-template-rows:48px 1fr 65px}
-  .main{grid-template-columns:52px 1fr}
-  .right-panel{display:none}
-  .sidebtn{width:39px;height:39px}
-  .home-view{padding:17px}
-  .home-bottom{grid-template-columns:repeat(2,1fr)}
-  .top-center{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app{padding:6px;gap:6px;grid-template-rows:45px 1fr 55px}
+ .main{grid-template-columns:48px 1fr}
+ .right-panel{display:none}
+ .sidebar{padding:5px;gap:8px}
+ .sidebtn{width:37px;height:37px;font-size:16px}
+ .page{padding:15px}
+ .home-bottom{grid-template-columns:repeat(2,1fr)}
+ .top-center{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navitem{min-width:0;flex:1;font-size:9px}
+ .vehicle-svg{width:100%}
 }
 </style>
 </head>
@@ -373,492 +209,284 @@ select{
 <div class="app">
 
 <header class="topbar">
-  <div class="brand">R <span>PLAY</span></div>
-  <div class="top-center">
-    <span>G-CLASS EXPERIENCE</span>
-    <span>MODEL 2027</span>
-  </div>
-  <div class="status">
-    <span><i class="dot"></i> SYSTEM ONLINE</span>
-    <span id="topTime">--:--</span>
-  </div>
+ <div class="logo">R PLAY</div>
+ <div class="top-center">G-CLASS 2027 · DIGITAL COCKPIT</div>
+ <div class="top-right">
+  <span>● ONLINE</span>
+  <span id="clock">12:00</span>
+ </div>
 </header>
 
 <main class="main">
 
 <aside class="sidebar">
-  <button class="sidebtn active" onclick="home()" title="Home">⌂</button>
-  <button class="sidebtn" onclick="openPage('navigation')" title="Navigation">⌖</button>
-  <button class="sidebtn" onclick="openPage('media')" title="Media">♫</button>
-  <button class="sidebtn" onclick="openPage('phone')" title="Phone">♧</button>
-  <button class="sidebtn" onclick="openPage('vehicle')" title="Vehicle">▣</button>
-  <button class="sidebtn" onclick="openPage('comfort')" title="Comfort">✧</button>
-  <button class="sidebtn" onclick="openPage('settings')" title="Settings">⚙</button>
+ <button class="sidebtn active" onclick="showPage('home',this)">⌂</button>
+ <button class="sidebtn" onclick="showPage('navigation',this)">⌖</button>
+ <button class="sidebtn" onclick="showPage('media',this)">♫</button>
+ <button class="sidebtn" onclick="showPage('phone',this)">☎</button>
+ <button class="sidebtn" onclick="showPage('vehicle',this)">▣</button>
+ <button class="sidebtn" onclick="showPage('comfort',this)">❄</button>
+ <button class="sidebtn" onclick="showPage('settings',this)">⚙</button>
 </aside>
 
-<section class="center">
+<section class="content">
 
-<div class="home-view" id="homeView">
-
+<!-- HOME -->
+<div class="page active" id="home">
+ <div class="home-view">
   <div class="welcome">
-    <div>
-      <div class="eyebrow">WELCOME TO YOUR DRIVE</div>
-      <h1>Good afternoon.</h1>
-      <div class="subtitle">Your R PLAY experience is ready.</div>
-    </div>
-    <div class="datebox">
-      <div class="bigtime" id="clock">--:--</div>
-      <div id="date">Loading date</div>
-    </div>
+   <div>
+    <div class="page-title">Welcome Back</div>
+    <div class="subtitle">YOUR G-CLASS EXPERIENCE</div>
+   </div>
+   <div style="color:#c8aa73;font-size:12px">AMG · 2027</div>
   </div>
 
-  <div class="vehicle-stage">
-    <svg class="vehicle-svg" viewBox="0 0 850 380" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#66717d"/>
-          <stop offset=".35" stop-color="#303b47"/>
-          <stop offset="1" stop-color="#111820"/>
-        </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#526a7e"/>
-          <stop offset="1" stop-color="#101a25"/>
-        </linearGradient>
-        <linearGradient id="wheel" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#59616b"/>
-          <stop offset=".4" stop-color="#15191f"/>
-          <stop offset="1" stop-color="#050608"/>
-        </linearGradient>
-      </defs>
-
-      <!-- Vehicle shadow -->
-      <ellipse cx="425" cy="310" rx="335" ry="35" fill="#000" opacity=".55"/>
-
-      <!-- Body -->
-      <path d="M104 254 L116 166 Q121 146 149 140 L211 132 L264 72 Q278 55 306 55 L553 55 Q580 55 596 76 L644 135 L714 148 Q738 153 745 178 L756 252 L729 277 L119 277 Z"
-      fill="url(#body)" stroke="#89939d" stroke-width="3"/>
-
-      <!-- Roof -->
-      <path d="M264 72 Q278 55 306 55 L553 55 Q580 55 596 76 L644 135 L211 132 Z"
-      fill="#394550" stroke="#8d98a2" stroke-width="2"/>
-
-      <!-- Windows -->
-      <path d="M279 78 L324 70 L417 70 L417 127 L236 127 Z"
-      fill="url(#glass)" stroke="#a0aab2" stroke-width="2"/>
-      <path d="M433 70 L550 70 Q565 70 577 88 L609 127 L433 127 Z"
-      fill="url(#glass)" stroke="#a0aab2" stroke-width="2"/>
-
-      <!-- Window divider -->
-      <path d="M425 65 L425 132" stroke="#aab3bc" stroke-width="5"/>
-
-      <!-- Front grille -->
-      <rect x="704" y="175" width="30" height="66" rx="4" fill="#111820" stroke="#9da6af" stroke-width="2"/>
-      <path d="M710 184 V232 M718 184 V232 M726 184 V232" stroke="#697681" stroke-width="2"/>
-
-      <!-- Headlights -->
-      <rect x="653" y="157" width="52" height="32" rx="7" fill="#d8e3ed" stroke="#fff" stroke-width="2"/>
-      <rect x="661" y="165" width="36" height="16" rx="5" fill="#f1f7ff"/>
-      <rect x="115" y="166" width="35" height="29" rx="5" fill="#dbe8f5" opacity=".9"/>
-
-      <!-- Bumpers -->
-      <path d="M105 248 L102 269 L133 281 L180 281 L187 267"
-      fill="#10161d" stroke="#66717d" stroke-width="3"/>
-      <path d="M706 260 L738 258 L757 271 L751 286 L703 286"
-      fill="#111820" stroke="#66717d" stroke-width="3"/>
-
-      <!-- Door lines -->
-      <path d="M430 137 L430 258 M610 137 L620 257 M248 139 L239 257"
-      stroke="#1b242e" stroke-width="3"/>
-      <path d="M460 163 h32 M560 163 h32" stroke="#b2bbc4" stroke-width="4" stroke-linecap="round"/>
-      <path d="M340 137 V250" stroke="#77828d" stroke-width="1" opacity=".5"/>
-
-      <!-- Wheels -->
-      <g>
-        <circle cx="250" cy="267" r="65" fill="#050608" stroke="#8b949d" stroke-width="5"/>
-        <circle cx="250" cy="267" r="43" fill="url(#wheel)" stroke="#737d87" stroke-width="4"/>
-        <circle cx="250" cy="267" r="13" fill="#aab2ba"/>
-        <path d="M250 226 V308 M209 267 H291 M221 238 L279 296 M279 238 L221 296"
-        stroke="#87919b" stroke-width="5"/>
-      </g>
-      <g>
-        <circle cx="638" cy="267" r="65" fill="#050608" stroke="#8b949d" stroke-width="5"/>
-        <circle cx="638" cy="267" r="43" fill="url(#wheel)" stroke="#737d87" stroke-width="4"/>
-        <circle cx="638" cy="267" r="13" fill="#aab2ba"/>
-        <path d="M638 226 V308 M597 267 H679 M609 238 L667 296 M667 238 L609 296"
-        stroke="#87919b" stroke-width="5"/>
-      </g>
-
-      <!-- Side mirror and spare wheel hint -->
-      <path d="M210 145 L185 139 L177 153 L208 160" fill="#202a35" stroke="#8d98a2" stroke-width="2"/>
-      <path d="M744 191 Q778 190 779 222 Q778 246 752 247" fill="none" stroke="#66717d" stroke-width="5"/>
-
-      <!-- Ground reflection -->
-      <path d="M145 298 Q420 326 720 298" fill="none" stroke="#9ba7b3" stroke-width="2" opacity=".16"/>
-    </svg>
-    <div class="vehicle-label">G-CLASS • 2027 • R PLAY EDITION</div>
+  <div class="vehicle-area">
+   <svg class="vehicle-svg" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#555c61"/>
+      <stop offset=".45" stop-color="#252a2e"/>
+      <stop offset="1" stop-color="#090b0d"/>
+     </linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#78848b"/>
+      <stop offset="1" stop-color="#151a1e"/>
+     </linearGradient>
+    </defs>
+    <ellipse cx="400" cy="284" rx="310" ry="25" fill="#000" opacity=".65"/>
+    <path d="M120 225 L130 155 Q135 140 165 135 L220 128 L250 75 Q260 60 285 58 L540 58 Q565 58 580 80 L625 133 L680 145 Q705 150 710 180 L715 225 L680 240 L120 240Z" fill="url(#carPaint)" stroke="#777f83" stroke-width="3"/>
+    <path d="M267 78 L535 78 L578 132 L230 132Z" fill="url(#glass)" stroke="#747d81" stroke-width="3"/>
+    <path d="M401 78 L401 132" stroke="#343b40" stroke-width="5"/>
+    <path d="M225 137 L585 137" stroke="#9da2a3" stroke-width="2"/>
+    <path d="M136 166 L180 160 L180 191 L133 192Z" fill="#d5d1b5"/>
+    <path d="M660 163 L704 174 L700 194 L660 190Z" fill="#bd3434"/>
+    <rect x="183" y="145" width="34" height="7" rx="3" fill="#aaa"/>
+    <rect x="598" y="145" width="34" height="7" rx="3" fill="#aaa"/>
+    <path d="M122 218 L713 218" stroke="#9c9c95" stroke-width="3"/>
+    <path d="M330 145 L330 224 M470 145 L470 224" stroke="#444b50" stroke-width="2"/>
+    <rect x="378" y="150" width="45" height="8" rx="3" fill="#aaa"/>
+    <circle cx="255" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
+    <circle cx="255" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
+    <circle cx="255" cy="231" r="9" fill="#b6a078"/>
+    <circle cx="585" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
+    <circle cx="585" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
+    <circle cx="585" cy="231" r="9" fill="#b6a078"/>
+    <path d="M150 250 L690 250" stroke="#b89b67" stroke-width="2" opacity=".5"/>
+    <text x="400" y="310" text-anchor="middle" fill="#b89b67" font-size="13" letter-spacing="6">G-CLASS</text>
+   </svg>
+   <div class="vehicle-caption">MERCEDES-BENZ G-CLASS · 2027</div>
   </div>
 
   <div class="home-bottom">
-    <div class="info-card">
-      <div class="info-title">DRIVING MODE</div>
-      <div class="info-value" id="modeHome">COMFORT</div>
-      <div class="info-small">Vehicle settings</div>
-    </div>
-    <div class="info-card">
-      <div class="info-title">CLIMATE</div>
-      <div class="info-value" id="tempHome">22.0°C</div>
-      <div class="info-small">Automatic climate</div>
-    </div>
-    <div class="info-card">
-      <div class="info-title">AMBIENT LIGHT</div>
-      <div class="info-value" id="lightHome">GOLD</div>
-      <div class="info-small">Interior lighting</div>
-    </div>
-    <div class="info-card">
-      <div class="info-title">SYSTEM</div>
-      <div class="info-value">READY</div>
-      <div class="info-small">R PLAY interface</div>
-    </div>
+   <div class="info-card"><small>OUTSIDE TEMP</small><strong>28°C</strong></div>
+   <div class="info-card"><small>DRIVE MODE</small><strong id="driveMode">COMFORT</strong></div>
+   <div class="info-card"><small>CLIMATE</small><strong id="homeTemp">22°C</strong></div>
+   <div class="info-card"><small>VEHICLE STATUS</small><strong style="color:#80b88b">READY</strong></div>
   </div>
+ </div>
 </div>
 
 <!-- NAVIGATION -->
 <div class="page" id="navigation">
-  <div class="page-head">
-    <h2>Navigation</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="mapbox">
-    <div>
-      <div style="font-size:45px">⌖</div>
-      <h3>Navigation system</h3>
-      <p class="muted">Open maps to plan your journey.</p>
-      <button class="action" onclick="window.open('https://maps.google.com','_blank')">OPEN GOOGLE MAPS ↗</button>
-    </div>
-  </div>
+ <div class="page-title">Navigation</div>
+ <div class="subtitle">YOUR JOURNEY STARTS HERE</div>
+ <div class="control">
+  <label>SEARCH DESTINATION</label>
+  <input id="destination" placeholder="Enter destination..."
+   style="width:100%;padding:14px;background:#0d1114;color:white;border:1px solid #444;border-radius:8px">
+  <button class="action" onclick="navigate()">Search Destination</button>
+ </div>
+ <div class="control">
+  <div style="font-size:40px;text-align:center;padding:30px">⌖</div>
+  <div style="text-align:center;color:#999">Navigation Preview</div>
+  <div id="routeMessage" style="text-align:center;margin-top:12px;color:#d5b77c">Ready for your destination</div>
+ </div>
 </div>
 
 <!-- MEDIA -->
 <div class="page" id="media">
-  <div class="page-head">
-    <h2>Media</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
+ <div class="page-title">Media</div>
+ <div class="subtitle">ENTERTAINMENT SYSTEM</div>
+ <div class="music-box">
+  <div class="album">♫</div>
+  <div style="font-size:18px;font-weight:bold">R PLAY MUSIC</div>
+  <div style="color:#999;margin-top:7px">Your personal soundtrack</div>
+  <div style="margin:25px auto;width:80%">
+   <input type="range" min="0" max="100" value="45" id="volume">
   </div>
-  <div class="tile" style="max-width:650px">
-    <div class="tile-icon">♫</div>
-    <div class="tile-title">Your music library</div>
-    <p class="muted">Choose an audio file from your device.</p>
-    <input type="file" id="audioFile" accept="audio/*">
-    <audio id="audioPlayer" controls style="width:100%;margin-top:20px"></audio>
-  </div>
+  <button class="action" onclick="musicAction('Previous')">|◀</button>
+  <button class="action" onclick="musicAction('Play / Pause')">▶ / ❚❚</button>
+  <button class="action" onclick="musicAction('Next')">▶|</button>
+  <div id="musicStatus" style="margin-top:15px;color:#c8aa73;font-size:12px">MEDIA READY</div>
+ </div>
 </div>
 
 <!-- PHONE -->
 <div class="page" id="phone">
-  <div class="page-head">
-    <h2>Telephone</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div style="max-width:340px;margin:auto;text-align:center">
-    <div class="phone-number" id="phoneNumber">Enter number</div>
-    <div class="keypad">
-      <button onclick="dial('1')">1</button><button onclick="dial('2')">2</button><button onclick="dial('3')">3</button>
-      <button onclick="dial('4')">4</button><button onclick="dial('5')">5</button><button onclick="dial('6')">6</button>
-      <button onclick="dial('7')">7</button><button onclick="dial('8')">8</button><button onclick="dial('9')">9</button>
-      <button onclick="dial('*')">*</button><button onclick="dial('0')">0</button><button onclick="dial('#')">#</button>
-    </div>
-    <button class="action" onclick="callDemo()">CALL</button>
-    <button class="action" onclick="document.getElementById('phoneNumber').textContent='Enter number'">CLEAR</button>
-    <p class="muted">Demo keypad only. No calls are placed.</p>
-  </div>
+ <div class="page-title">Phone</div>
+ <div class="subtitle">CONNECTED DEVICES</div>
+ <div class="control" style="text-align:center;padding:35px">
+  <div style="font-size:55px">☎</div>
+  <h3 style="margin:15px">Connect Your Phone</h3>
+  <p style="color:#999;font-size:12px">Phone interface simulation</p>
+  <button class="action" onclick="notify('Phone connection is a demo')">Connect Device</button>
+ </div>
 </div>
 
 <!-- VEHICLE -->
 <div class="page" id="vehicle">
-  <div class="page-head">
-    <h2>Vehicle settings</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="grid">
-    <div class="tile"><div class="tile-icon">🚘</div><div class="tile-title">G-Class 2027</div><div class="tile-desc">Vehicle profile</div></div>
-    <div class="tile"><div class="tile-icon">⚙</div><div class="tile-title">Transmission</div><div class="tile-desc">Automatic simulation</div></div>
-    <div class="tile"><div class="tile-icon">◉</div><div class="tile-title">Vehicle status</div><div class="tile-desc">System information</div></div>
-  </div>
-  <div class="control" style="margin-top:15px">
-    <label>Driving mode</label>
-    <button class="action selected" onclick="setMode('COMFORT',this)">COMFORT</button>
-    <button class="action" onclick="setMode('SPORT',this)">SPORT</button>
-    <button class="action" onclick="setMode('INDIVIDUAL',this)">INDIVIDUAL</button>
-    <button class="action" onclick="setMode('ECO',this)">ECO</button>
-  </div>
-  <p class="muted">Driving modes are interface simulations and do not control a real vehicle.</p>
+ <div class="page-title">Vehicle</div>
+ <div class="subtitle">VEHICLE SETTINGS</div>
+ <div class="grid">
+  <div class="tile" onclick="notify('Vehicle information')"><div class="icon">🚙</div><strong>Vehicle Info</strong><small>Model & specifications</small></div>
+  <div class="tile" onclick="setDrive('COMFORT')"><div class="icon">◈</div><strong>Comfort Mode</strong><small>Balanced driving</small></div>
+  <div class="tile" onclick="setDrive('SPORT')"><div class="icon">⚡</div><strong>Sport Mode</strong><small>Dynamic driving</small></div>
+  <div class="tile" onclick="setDrive('INDIVIDUAL')"><div class="icon">⚙</div><strong>Individual</strong><small>Personal settings</small></div>
+  <div class="tile" onclick="notify('Vehicle status: Ready')"><div class="icon">✓</div><strong>Vehicle Status</strong><small>All systems ready</small></div>
+  <div class="tile" onclick="notify('Off-road information demo')"><div class="icon">⛰</div><strong>Off-road</strong><small>Off-road information</small></div>
+ </div>
 </div>
 
 <!-- COMFORT -->
 <div class="page" id="comfort">
-  <div class="page-head">
-    <h2>Comfort</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="control">
-    <label>Ambient lighting</label>
-    <button class="action selected" onclick="setLight('GOLD','#c9a76a',this)">GOLD</button>
-    <button class="action" onclick="setLight('BLUE','#368cff',this)">BLUE</button>
-    <button class="action" onclick="setLight('RED','#ed4d52',this)">RED</button>
-    <button class="action" onclick="setLight('PURPLE','#a56bff',this)">PURPLE</button>
-    <button class="action" onclick="setLight('GREEN','#38c98b',this)">GREEN</button>
-  </div>
-  <div class="control">
-    <label>Interior brightness</label>
-    <input type="range" min="10" max="100" value="70">
-  </div>
-  <div class="control">
-    <label>Seat comfort</label>
-    <button class="action" onclick="notify('Seat heating simulation activated')">SEAT HEATING</button>
-    <button class="action" onclick="notify('Seat ventilation simulation activated')">SEAT VENTILATION</button>
-    <button class="action" onclick="notify('Massage simulation activated')">MASSAGE</button>
-  </div>
+ <div class="page-title">Climate Control</div>
+ <div class="subtitle">PERSONAL COMFORT</div>
+ <div class="control">
+  <label>DRIVER TEMPERATURE</label>
+  <div class="big-number" id="tempValue">22°C</div>
+  <input type="range" min="16" max="30" value="22" id="temperature" oninput="changeTemp(this.value)">
+  <div style="display:flex;justify-content:space-between;color:#888;font-size:11px;margin-top:7px"><span>16°C</span><span>30°C</span></div>
+ </div>
+ <div class="grid">
+  <div class="tile" onclick="notify('A/C toggled')"><div class="icon">❄</div><strong>A/C</strong><small>Air conditioning</small></div>
+  <div class="tile" onclick="notify('Air circulation toggled')"><div class="icon">↻</div><strong>Circulation</strong><small>Air circulation</small></div>
+  <div class="tile" onclick="notify('Seat heating demo')"><div class="icon">♨</div><strong>Seat Heating</strong><small>Seat comfort</small></div>
+  <div class="tile" onclick="notify('Ventilation demo')"><div class="icon">≋</div><strong>Ventilation</strong><small>Air flow</small></div>
+ </div>
 </div>
 
 <!-- SETTINGS -->
 <div class="page" id="settings">
-  <div class="page-head">
-    <h2>System settings</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="control">
-    <label>Display brightness</label>
-    <input type="range" min="40" max="120" value="100" oninput="document.querySelector('.app').style.filter='brightness('+this.value+'%)'">
-  </div>
-  <div class="control">
-    <label>Display mode</label>
-    <button class="action" onclick="document.documentElement.requestFullscreen?.()">FULL SCREEN</button>
-  </div>
-  <div class="control">
-    <label>Language</label>
-    <select onchange="notify('Language selection: '+this.value)">
-      <option>English</option>
-      <option>العربية</option>
-      <option>Deutsch</option>
-    </select>
-  </div>
-  <div class="control">
-    <label>About R PLAY</label>
-    <div class="big-number">5.0</div>
-    <p class="muted">G-Class inspired interface • Model year 2027</p>
-  </div>
-</div>
-
-<!-- CLIMATE -->
-<div class="page" id="climate">
-  <div class="page-head">
-    <h2>Climate control</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="control" style="text-align:center">
-    <div class="muted">CABIN TEMPERATURE</div>
-    <div class="big-number" id="climateTemp">22.0°C</div>
-    <button class="action" onclick="changeTemp(-0.5)">−</button>
-    <button class="action" onclick="changeTemp(0.5)">+</button>
-  </div>
-  <div class="control">
-    <label>Fan speed</label>
-    <input type="range" min="0" max="7" value="3" oninput="document.getElementById('fanValue').textContent=this.value">
-    <p class="muted">Fan level: <span id="fanValue">3</span></p>
-  </div>
-  <div class="control">
-    <button class="action" onclick="notify('A/C simulation enabled')">A/C</button>
-    <button class="action" onclick="notify('AUTO climate simulation enabled')">AUTO</button>
-    <button class="action" onclick="notify('Air recirculation simulation enabled')">RECIRCULATION</button>
-  </div>
-</div>
-
-<!-- INFORMATION -->
-<div class="page" id="information">
-  <div class="page-head">
-    <h2>Information</h2>
-    <button class="back" onclick="home()">⌂ HOME</button>
-  </div>
-  <div class="grid">
-    <div class="tile"><div class="tile-icon">◷</div><div class="tile-title">Clock</div><div class="tile-desc" id="infoClock">--:--</div></div>
-    <div class="tile"><div class="tile-icon">▣</div><div class="tile-title">Vehicle</div><div class="tile-desc">G-Class 2027 concept interface</div></div>
-    <div class="tile"><div class="tile-icon">ⓘ</div><div class="tile-title">R PLAY</div><div class="tile-desc">Version 5.0</div></div>
-  </div>
+ <div class="page-title">Settings</div>
+ <div class="subtitle">SYSTEM PREFERENCES</div>
+ <div class="control">
+  <label>SCREEN BRIGHTNESS</label>
+  <input type="range" min="20" max="100" value="85" oninput="brightness(this.value)">
+ </div>
+ <div class="control">
+  <label>AMBIENT LIGHTING</label>
+  <button class="action" onclick="setLight('#c8aa73')">GOLD</button>
+  <button class="action" onclick="setLight('#6496ce')">BLUE</button>
+  <button class="action" onclick="setLight('#bd6d78')">RED</button>
+  <button class="action" onclick="setLight('#8bb58c')">GREEN</button>
+ </div>
+ <div class="control">
+  <label>SYSTEM INFORMATION</label>
+  <p style="color:#aaa;font-size:13px;line-height:2">
+   R PLAY Version: 6.0<br>
+   Vehicle Interface: G-Class 2027<br>
+   Display: Digital Cockpit<br>
+   Status: Operational
+  </p>
+ </div>
 </div>
 
 </section>
 
+<!-- RIGHT PANEL -->
 <aside class="right-panel">
-  <div class="panel-heading">DRIVING INFORMATION</div>
-
-  <div class="weather">
-    <div class="weather-main">
-      <div>
-        <div class="muted">CABIN TEMPERATURE</div>
-        <div class="weather-temp" id="sideTemp">22°</div>
-      </div>
-      <div class="weather-icon">❄</div>
-    </div>
-    <div class="weather-caption">Climate control system</div>
-  </div>
-
-  <div class="panel-heading">QUICK ACCESS</div>
-  <div class="quick-row">
-    <button class="quick" onclick="openPage('climate')">
-      <div class="quick-icon">❄</div>
-      <div class="quick-name">Climate</div>
-      <div class="quick-state">Temperature control</div>
-    </button>
-    <button class="quick" onclick="openPage('comfort')">
-      <div class="quick-icon">✧</div>
-      <div class="quick-name">Ambient</div>
-      <div class="quick-state">Interior lighting</div>
-    </button>
-    <button class="quick" onclick="openPage('vehicle')">
-      <div class="quick-icon">▣</div>
-      <div class="quick-name">Vehicle</div>
-      <div class="quick-state">Driving settings</div>
-    </button>
-    <button class="quick" onclick="openPage('settings')">
-      <div class="quick-icon">⚙</div>
-      <div class="quick-name">Settings</div>
-      <div class="quick-state">System controls</div>
-    </button>
-  </div>
-
-  <div class="media-card">
-    <div class="panel-heading">NOW PLAYING</div>
-    <div class="media-top">
-      <div class="album">♫</div>
-      <div>
-        <div class="media-name">R PLAY MEDIA</div>
-        <div class="media-artist">Select your music</div>
-      </div>
-    </div>
-    <div class="media-controls">
-      <button onclick="openPage('media')">♫</button>
-      <button onclick="notify('Media player')">▶</button>
-      <button onclick="openPage('media')">＋</button>
-    </div>
-  </div>
+ <div class="panel-title">VEHICLE INFORMATION</div>
+ <div class="weather">
+  <small style="color:#999">OUTSIDE TEMPERATURE</small>
+  <strong>28°</strong>
+  <small style="color:#aaa">Ajman · UAE</small>
+ </div>
+ <div class="panel-title">QUICK CONTROLS</div>
+ <div class="quick"><span>Ambient Lighting</span><button onclick="notify('Ambient lighting settings')">✦</button></div>
+ <div class="quick"><span>Climate Control</span><button onclick="showPage('comfort')">❄</button></div>
+ <div class="quick"><span>Drive Mode</span><button onclick="setDrive('SPORT')">◈</button></div>
+ <div class="panel-title">SYSTEM STATUS</div>
+ <div class="quick"><span>System</span><span style="color:#82bd8b">● Ready</span></div>
+ <div class="quick"><span>Connection</span><span style="color:#82bd8b">● Active</span></div>
 </aside>
 
 </main>
 
-<footer class="bottom-nav">
-  <button class="navitem active" onclick="home()"><b>⌂</b><span>HOME</span></button>
-  <button class="navitem" onclick="openPage('navigation')"><b>⌖</b><span>MAP</span></button>
-  <button class="navitem" onclick="openPage('media')"><b>♫</b><span>MEDIA</span></button>
-  <button class="navitem" onclick="openPage('phone')"><b>♧</b><span>PHONE</span></button>
-  <button class="navitem" onclick="openPage('vehicle')"><b>▣</b><span>VEHICLE</span></button>
-  <button class="navitem" onclick="openPage('information')"><b>ⓘ</b><span>INFO</span></button>
+<footer class="bottom">
+ <button class="navitem active" onclick="showPage('home',this)">⌂ HOME</button>
+ <button class="navitem" onclick="showPage('navigation',this)">⌖ MAP</button>
+ <button class="navitem" onclick="showPage('media',this)">♫ MEDIA</button>
+ <button class="navitem" onclick="showPage('phone',this)">☎ PHONE</button>
+ <button class="navitem" onclick="showPage('vehicle',this)">▣ VEHICLE</button>
+ <button class="navitem" onclick="showPage('comfort',this)">❄ CLIMATE</button>
 </footer>
 
+<div class="toast" id="toast"></div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-let temperature = 22;
-let currentMode = "COMFORT";
-let currentLight = "GOLD";
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page)page.classList.add('active');
+
+ document.querySelectorAll('.sidebtn,.navitem').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('[onclick*="showPage"]').forEach(b=>{
+  if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
+ });
+}
 
 function updateClock(){
-  const now = new Date();
-  const time = now.toLocaleTimeString([],{
-    hour:'2-digit',minute:'2-digit'
-  });
-  const date = now.toLocaleDateString([],{
-    weekday:'long',day:'numeric',month:'long'
-  });
-  document.getElementById('clock').textContent=time;
-  document.getElementById('topTime').textContent=time;
-  document.getElementById('date').textContent=date;
-  document.getElementById('infoClock').textContent=time;
+ const now=new Date();
+ document.getElementById('clock').textContent=
+ now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
 }
 setInterval(updateClock,1000);
 updateClock();
 
-function home(){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  document.getElementById('homeView').style.display='flex';
-  updateActive(0);
-}
-
-function openPage(name){
-  document.getElementById('homeView').style.display='none';
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  const page=document.getElementById(name);
-  if(page) page.classList.add('show');
-  updateActive(-1);
-}
-
-function updateActive(index){
-  document.querySelectorAll('.navitem').forEach((b,i)=>{
-    b.classList.toggle('active',i===index);
-  });
-  document.querySelectorAll('.sidebtn').forEach((b,i)=>{
-    b.classList.toggle('active',i===index);
-  });
-}
-
 function notify(message){
-  const toast=document.getElementById('toast');
-  toast.textContent=message;
-  toast.style.display='block';
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>toast.style.display='none',2300);
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.style.display='none',2300);
 }
 
-function setMode(mode,button){
-  currentMode=mode;
-  document.getElementById('modeHome').textContent=mode;
-  document.querySelectorAll('#vehicle .action').forEach(b=>b.classList.remove('selected'));
-  button.classList.add('selected');
-  notify('Driving mode: '+mode);
+function changeTemp(value){
+ document.getElementById('tempValue').textContent=value+'°C';
+ document.getElementById('homeTemp').textContent=value+'°C';
 }
 
-function setLight(name,color,button){
-  currentLight=name;
-  document.documentElement.style.setProperty('--gold',color);
-  document.getElementById('lightHome').textContent=name;
-  document.querySelectorAll('#comfort .action').forEach(b=>b.classList.remove('selected'));
-  button.classList.add('selected');
-  notify(name+' ambient lighting selected');
+function setDrive(mode){
+ document.getElementById('driveMode').textContent=mode;
+ notify('Drive mode: '+mode);
 }
 
-function changeTemp(amount){
-  temperature=Math.max(16,Math.min(30,temperature+amount));
-  const value=temperature.toFixed(1)+'°C';
-  document.getElementById('climateTemp').textContent=value;
-  document.getElementById('tempHome').textContent=value;
-  document.getElementById('sideTemp').textContent=temperature.toFixed(1)+'°';
+function musicAction(action){
+ document.getElementById('musicStatus').textContent=action.toUpperCase();
 }
 
-function dial(value){
-  const box=document.getElementById('phoneNumber');
-  if(box.textContent==='Enter number')box.textContent='';
-  box.textContent+=value;
+function brightness(value){
+ document.querySelector('.content').style.filter='brightness('+value+'%)';
 }
 
-function callDemo(){
-  const number=document.getElementById('phoneNumber').textContent;
-  if(number==='Enter number'||!number){
-    notify('Please enter a number');
-  }else{
-    notify('Phone calling is a demo feature');
-  }
+function setLight(color){
+ document.documentElement.style.setProperty('--ambient',color);
+ document.querySelector('.logo').style.color=color;
+ notify('Ambient lighting changed');
 }
 
-document.getElementById('audioFile').addEventListener('change',function(){
-  const file=this.files[0];
-  if(file){
-    const player=document.getElementById('audioPlayer');
-    player.src=URL.createObjectURL(file);
-    player.play().catch(()=>{});
-    notify('Audio file loaded');
-  }
-});
+function navigate(){
+ const destination=document.getElementById('destination').value.trim();
+ if(!destination){
+  notify('Enter a destination first');
+  return;
+ }
+ document.getElementById('routeMessage').textContent='Destination: '+destination;
+ notify('Destination saved in demo');
+}
 </script>
 </body>
 </html>
