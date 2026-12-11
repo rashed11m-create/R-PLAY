@@ -3,509 +3,549 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0d">
 <title>R PLAY | G63 2027</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#080a0d;
+color:#fff;
+font-family:Arial,Helvetica,sans-serif;
+height:100vh;
+overflow:hidden;
 }
 
-body {
-    background: #080a0d;
-    color: white;
-    font-family: Arial, sans-serif;
-    height: 100vh;
-    overflow: hidden;
+button{font-family:inherit}
+
+.dashboard{
+height:100vh;
+width:100%;
+padding:20px 30px;
+background:
+radial-gradient(ellipse at 70% 40%,#252b30 0%,#111519 50%,#080a0d 100%);
 }
 
-.screen {
-    width: 100%;
-    height: 100vh;
-    background:
-    radial-gradient(ellipse at 65% 45%, #252b32 0%, #11151a 45%, #080a0d 100%);
-    padding: 22px 30px;
-    position: relative;
+.topbar{
+height:65px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff18;
 }
 
-/* TOP BAR */
-
-.top {
-    height: 65px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ffffff18;
+.logo{
+font-size:27px;
+letter-spacing:6px;
+font-weight:bold;
 }
 
-.logo {
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: 5px;
+.logo span{color:#c7a875}
+
+.system{
+color:#888;
+font-size:11px;
+letter-spacing:3px;
 }
 
-.logo span {
-    color: #c6a56c;
+.clock{
+font-size:25px;
+font-weight:300;
 }
 
-.top-center {
-    color: #aaa;
-    font-size: 13px;
-    letter-spacing: 2px;
+.date{
+font-size:11px;
+color:#999;
+text-align:right;
+margin-top:4px;
 }
 
-.clock {
-    font-size: 22px;
-    font-weight: 300;
+.main{
+height:calc(100% - 120px);
+display:grid;
+grid-template-columns:75px 1fr;
+gap:25px;
+padding-top:20px;
 }
 
-.date {
-    color: #888;
-    font-size: 11px;
-    text-align: right;
-    margin-top: 5px;
+.sidebar{
+border-right:1px solid #ffffff18;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:16px;
+padding-right:15px;
 }
 
-/* MAIN */
-
-.main {
-    display: flex;
-    height: calc(100% - 100px);
-    padding-top: 24px;
-    gap: 25px;
+.nav{
+width:48px;
+height:48px;
+border-radius:13px;
+background:#ffffff09;
+border:1px solid #ffffff15;
+color:white;
+font-size:22px;
+cursor:pointer;
 }
 
-/* SIDEBAR */
-
-.sidebar {
-    width: 75px;
-    border-right: 1px solid #ffffff15;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    align-items: center;
-    padding-right: 18px;
+.nav.active,.nav:hover{
+background:#b99a6650;
+border-color:#c6a56c;
 }
 
-.nav {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    background: #ffffff09;
-    border: 1px solid #ffffff12;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-    cursor: pointer;
-    transition: .25s;
+.content{
+min-width:0;
+display:flex;
+flex-direction:column;
 }
 
-.nav:hover, .nav.active {
-    background: #c6a56c25;
-    border-color: #c6a56c;
-    transform: scale(1.06);
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-/* CONTENT */
-
-.content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+.heading h1{
+font-size:29px;
+font-weight:400;
+letter-spacing:2px;
 }
 
-.welcome {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.heading p{
+font-size:11px;
+color:#999;
+letter-spacing:2px;
+margin-top:7px;
 }
 
-.welcome h1 {
-    font-size: 29px;
-    font-weight: 400;
-    letter-spacing: 2px;
+.status{
+font-size:11px;
+color:#bbb;
+text-align:right;
+line-height:2;
 }
 
-.welcome p {
-    color: #888;
-    margin-top: 8px;
-    font-size: 12px;
-    letter-spacing: 2px;
+.status span{color:#a8d4ad}
+
+.hero{
+flex:1;
+min-height:130px;
+margin-top:18px;
+position:relative;
+overflow:hidden;
+border-radius:16px;
+border:1px solid #ffffff17;
+background:
+linear-gradient(110deg,#242a30,#101419);
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
-.vehicle-status {
-    text-align: right;
-    font-size: 12px;
-    color: #aaa;
+.hero::before{
+content:"";
+position:absolute;
+width:400px;
+height:200px;
+background:#c7a87518;
+filter:blur(70px);
 }
 
-.vehicle-status strong {
-    color: #d2b47c;
+.car-image{
+position:relative;
+width:85%;
+height:90%;
+object-fit:contain;
+filter:drop-shadow(0 20px 25px #000);
 }
 
-/* VEHICLE CARD */
-
-.vehicle {
-    flex: 1;
-    min-height: 160px;
-    margin-top: 18px;
-    border-radius: 18px;
-    background: linear-gradient(110deg,#20252b,#11161b);
-    border: 1px solid #ffffff15;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.hero-label{
+position:absolute;
+bottom:14px;
+left:18px;
+font-size:10px;
+letter-spacing:3px;
+color:#aaa;
 }
 
-.vehicle::before {
-    content: "";
-    position: absolute;
-    width: 430px;
-    height: 180px;
-    background: #c6a56c10;
-    filter: blur(65px);
+.apps{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:17px;
 }
 
-.car {
-    font-size: clamp(65px, 11vw, 125px);
-    position: relative;
-    filter: drop-shadow(0 15px 15px #000);
-    animation: appear 1.2s ease;
+.app{
+height:94px;
+border:1px solid #ffffff15;
+border-radius:12px;
+background:linear-gradient(145deg,#252b32,#14191e);
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:9px;
+cursor:pointer;
+transition:.2s;
 }
 
-@keyframes appear {
-    from {opacity:0; transform:translateY(15px)}
-    to {opacity:1; transform:translateY(0)}
+.app:hover{
+border-color:#c6a56c;
+transform:translateY(-3px);
 }
 
-.vehicle-label {
-    position: absolute;
-    bottom: 16px;
-    left: 20px;
-    color: #999;
-    font-size: 11px;
-    letter-spacing: 3px;
+.icon{
+font-size:25px;
 }
 
-/* APPS */
-
-.apps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
-    margin-top: 18px;
+.app span{
+font-size:11px;
+color:#ccc;
+letter-spacing:1px;
 }
 
-.app {
-    height: 105px;
-    border-radius: 13px;
-    background: linear-gradient(145deg,#252b32,#15191e);
-    border: 1px solid #ffffff12;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    transition: .25s;
+.bottom{
+height:38px;
+margin-top:12px;
+border-top:1px solid #ffffff18;
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:#777;
+font-size:10px;
+letter-spacing:1px;
 }
 
-.app:hover {
-    border-color: #c6a56c;
-    background: #30343a;
-    transform: translateY(-3px);
+.green{color:#8bc99b}
+
+.page{
+position:fixed;
+inset:0;
+z-index:10;
+background:
+radial-gradient(ellipse at 70% 30%,#252c32,#080a0d 75%);
+padding:30px;
+display:none;
 }
 
-.app .icon {
-    font-size: 27px;
+.page.show{display:block}
+
+.page-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-bottom:20px;
+border-bottom:1px solid #ffffff20;
 }
 
-.app span {
-    color: #ccc;
-    font-size: 12px;
-    letter-spacing: 1px;
+.page-top h2{
+font-weight:400;
+letter-spacing:3px;
 }
 
-/* BOTTOM */
-
-.bottom {
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid #ffffff15;
-    margin-top: 16px;
-    color: #777;
-    font-size: 11px;
-    letter-spacing: 1px;
+.back{
+background:#ffffff12;
+color:white;
+border:1px solid #ffffff25;
+padding:12px 22px;
+border-radius:8px;
+cursor:pointer;
 }
 
-.online {
-    color: #82c99b;
+.page-content{
+padding:35px 10px;
 }
 
-/* APP WINDOW */
-
-.window {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    background: #090c10f5;
-    padding: 35px;
-    animation: appear .3s ease;
+.page-content h1{
+font-size:32px;
+font-weight:400;
+margin-bottom:15px;
 }
 
-.window.show {
-    display: block;
+.page-content p{
+color:#999;
+margin-top:12px;
 }
 
-.window-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ffffff20;
-    padding-bottom: 20px;
+.panel{
+background:#ffffff09;
+border:1px solid #ffffff15;
+border-radius:12px;
+padding:20px;
+margin-top:15px;
 }
 
-.window-header h2 {
-    font-weight: 400;
-    letter-spacing: 3px;
+.panel button{
+background:#c6a56c;
+border:0;
+padding:12px 18px;
+border-radius:7px;
+margin:10px 5px 0 0;
+cursor:pointer;
+color:#111;
 }
 
-.close {
-    background: #292d33;
-    color: white;
-    border: 1px solid #ffffff30;
-    padding: 12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
+.slider{
+width:100%;
+margin-top:20px;
+accent-color:#c6a56c;
 }
 
-.window-body {
-    padding: 45px 10px;
-    color: #ccc;
-}
-
-@media(max-width:650px) {
-    .screen {padding: 12px}
-    .main {gap: 10px}
-    .sidebar {width: 48px;padding-right: 8px}
-    .nav {width: 38px;height: 38px;font-size: 17px}
-    .apps {grid-template-columns: repeat(2,1fr)}
-    .app {height: 80px}
-    .top-center {display:none}
-    .welcome h1 {font-size: 20px}
+@media(max-width:700px){
+.dashboard{padding:12px}
+.main{grid-template-columns:48px 1fr;gap:10px}
+.sidebar{padding-right:8px;gap:12px}
+.nav{width:38px;height:38px;font-size:17px}
+.apps{grid-template-columns:repeat(2,1fr);gap:8px}
+.app{height:75px}
+.system{display:none}
+.heading h1{font-size:20px}
+.status{font-size:9px}
+.logo{font-size:20px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="screen">
+<div class="dashboard">
 
-    <div class="top">
-        <div class="logo">R <span>PLAY</span></div>
-        <div class="top-center">G-CLASS EXPERIENCE</div>
-        <div>
-            <div class="clock" id="clock">00:00</div>
-            <div class="date" id="date"></div>
-        </div>
-    </div>
+<header class="topbar">
+<div class="logo">R <span>PLAY</span></div>
+<div class="system">G-CLASS MULTIMEDIA SYSTEM</div>
+<div>
+<div class="clock" id="clock">00:00</div>
+<div class="date" id="date"></div>
+</div>
+</header>
 
-    <div class="main">
+<div class="main">
 
-        <div class="sidebar">
-            <div class="nav active" onclick="home()">⌂</div>
-            <div class="nav" onclick="openApp('Navigation')">⌖</div>
-            <div class="nav" onclick="openApp('Media')">♫</div>
-            <div class="nav" onclick="openApp('Phone')">☎</div>
-            <div class="nav" onclick="openApp('Vehicle')">🚙</div>
-            <div class="nav" onclick="openApp('Settings')">⚙</div>
-        </div>
+<aside class="sidebar">
+<button class="nav active" onclick="home()">⌂</button>
+<button class="nav" onclick="openPage('Navigation')">⌖</button>
+<button class="nav" onclick="openPage('Media')">♫</button>
+<button class="nav" onclick="openPage('Phone')">☎</button>
+<button class="nav" onclick="openPage('Vehicle')">🚙</button>
+<button class="nav" onclick="openPage('Settings')">⚙</button>
+</aside>
 
-        <div class="content">
+<main class="content">
 
-            <div class="welcome">
-                <div>
-                    <h1>Good Evening.</h1>
-                    <p>WELCOME TO YOUR G-CLASS</p>
-                </div>
-
-                <div class="vehicle-status">
-                    <strong>● SYSTEM ONLINE</strong>
-                    <br><br>
-                    G63 AMG · 2027
-                </div>
-            </div>
-
-            <div class="vehicle">
-                <div class="car">🚙</div>
-                <div class="vehicle-label">
-                    R PLAY · G63 2027
-                </div>
-            </div>
-
-            <div class="apps">
-
-                <div class="app" onclick="openApp('Navigation')">
-                    <div class="icon">🗺️</div>
-                    <span>Navigation</span>
-                </div>
-
-                <div class="app" onclick="openApp('Media')">
-                    <div class="icon">♫</div>
-                    <span>Media</span>
-                </div>
-
-                <div class="app" onclick="openApp('Phone')">
-                    <div class="icon">☎</div>
-                    <span>Phone</span>
-                </div>
-
-                <div class="app" onclick="openApp('Vehicle')">
-                    <div class="icon">🚘</div>
-                    <span>Vehicle</span>
-                </div>
-
-                <div class="app" onclick="openApp('Comfort')">
-                    <div class="icon">✧</div>
-                    <span>Comfort</span>
-                </div>
-
-                <div class="app" onclick="openApp('Settings')">
-                    <div class="icon">⚙</div>
-                    <span>Settings</span>
-                </div>
-
-                <div class="app" onclick="openApp('Climate')">
-                    <div class="icon">❄</div>
-                    <span>Climate</span>
-                </div>
-
-                <div class="app" onclick="openApp('Information')">
-                    <div class="icon">ⓘ</div>
-                    <span>Information</span>
-                </div>
-
-            </div>
-
-            <div class="bottom">
-                <span>R PLAY OPERATING SYSTEM</span>
-                <span class="online">● CONNECTED</span>
-                <span>G63 · 2027</span>
-            </div>
-
-        </div>
-    </div>
+<div class="heading">
+<div>
+<h1>Good Evening.</h1>
+<p>WELCOME TO YOUR G-CLASS</p>
 </div>
 
-<div class="window" id="window">
-    <div class="window-header">
-        <h2 id="appTitle">APPLICATION</h2>
-        <button class="close" onclick="home()">✕ CLOSE</button>
-    </div>
-    <div class="window-body" id="appContent"></div>
+<div class="status">
+<span>● SYSTEM ONLINE</span><br>
+AMG G63 · 2027
+</div>
+</div>
+
+<div class="hero">
+
+<img
+class="car-image"
+src="https://images.unsplash.com/photo-1520031441872-2652dd081352?w=1200"
+alt="Vehicle"
+>
+
+<div class="hero-label">
+R PLAY · G63 AMG · 2027
+</div>
+
+</div>
+
+<div class="apps">
+
+<div class="app" onclick="openPage('Navigation')">
+<div class="icon">🗺️</div>
+<span>Navigation</span>
+</div>
+
+<div class="app" onclick="openPage('Media')">
+<div class="icon">♫</div>
+<span>Media</span>
+</div>
+
+<div class="app" onclick="openPage('Phone')">
+<div class="icon">☎</div>
+<span>Phone</span>
+</div>
+
+<div class="app" onclick="openPage('Vehicle')">
+<div class="icon">🚘</div>
+<span>Vehicle</span>
+</div>
+
+<div class="app" onclick="openPage('Comfort')">
+<div class="icon">✧</div>
+<span>Comfort</span>
+</div>
+
+<div class="app" onclick="openPage('Settings')">
+<div class="icon">⚙</div>
+<span>Settings</span>
+</div>
+
+<div class="app" onclick="openPage('Climate')">
+<div class="icon">❄</div>
+<span>Climate</span>
+</div>
+
+<div class="app" onclick="openPage('Information')">
+<div class="icon">ⓘ</div>
+<span>Information</span>
+</div>
+
+</div>
+
+<footer class="bottom">
+<span>R PLAY SYSTEM</span>
+<span class="green">● CONNECTED</span>
+<span>G63 AMG 2027</span>
+</footer>
+
+</main>
+</div>
+</div>
+
+<div class="page" id="page">
+
+<div class="page-top">
+<h2 id="pageTitle">APPLICATION</h2>
+<button class="back" onclick="home()">← HOME</button>
+</div>
+
+<div class="page-content" id="pageContent"></div>
+
 </div>
 
 <script>
 
-function updateTime() {
-    const now = new Date();
+function updateClock(){
+const now=new Date();
 
-    document.getElementById("clock").textContent =
-        now.toLocaleTimeString("en-GB", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+document.getElementById("clock").textContent=
+now.toLocaleTimeString("en-GB",{
+hour:"2-digit",
+minute:"2-digit"
+});
 
-    document.getElementById("date").textContent =
-        now.toLocaleDateString("en-GB", {
-            weekday: "long",
-            day: "numeric",
-            month: "long"
-        });
+document.getElementById("date").textContent=
+now.toLocaleDateString("en-GB",{
+weekday:"long",
+day:"numeric",
+month:"long"
+});
 }
 
-setInterval(updateTime, 1000);
-updateTime();
+setInterval(updateClock,1000);
+updateClock();
 
-const descriptions = {
-    Navigation: `
-        <h1>Navigation</h1>
-        <p>Navigation system</p>
-        <br>
-        <p>Map integration will be added in the next update.</p>
-    `,
+const pages={
 
-    Media: `
-        <h1>Media</h1>
-        <br>
-        <p>♫ Your Music Library</p>
-        <br>
-        <p>Music player coming soon.</p>
-    `,
+Navigation:`
+<h1>Navigation</h1>
+<p>Navigation system</p>
+<div class="panel">
+<h2>Where would you like to go?</h2>
+<p>Explore your destinations.</p>
+<button onclick="window.open('https://www.google.com/maps','_blank')">OPEN MAPS</button>
+</div>
+`,
 
-    Phone: `
-        <h1>Phone</h1>
-        <br>
-        <p>Phone connectivity</p>
-        <p>Connect your device to use phone features.</p>
-    `,
+Media:`
+<h1>Media</h1>
+<p>Your entertainment experience.</p>
+<div class="panel">
+<h2>♫ R PLAY MUSIC</h2>
+<p>Music player</p>
+<audio id="music" controls style="width:100%;margin-top:20px"></audio>
+<p>Choose an audio file from your device using the player.</p>
+</div>
+`,
 
-    Vehicle: `
-        <h1>Vehicle Settings</h1>
-        <br>
-        <p>G63 AMG · 2027</p>
-        <p>Vehicle interface</p>
-    `,
+Phone:`
+<h1>Phone</h1>
+<p>Phone interface</p>
+<div class="panel">
+<h2>Device connectivity</h2>
+<p>Connect your phone using your device's supported features.</p>
+</div>
+`,
 
-    Comfort: `
-        <h1>Comfort</h1>
-        <br>
-        <p>Ambient lighting</p>
-        <p>Seat comfort</p>
-        <p>Interior settings</p>
-    `,
+Vehicle:`
+<h1>Vehicle</h1>
+<p>G63 AMG · 2027</p>
+<div class="panel">
+<h2>Vehicle information</h2>
+<p>Model: G63 AMG</p>
+<p>Edition: 2027</p>
+<p>System: R PLAY</p>
+<p>Note: Demonstration interface.</p>
+</div>
+`,
 
-    Settings: `
-        <h1>System Settings</h1>
-        <br>
-        <p>Display settings</p>
-        <p>Language settings</p>
-        <p>Sound settings</p>
-    `,
+Comfort:`
+<h1>Comfort</h1>
+<p>Interior comfort settings</p>
+<div class="panel">
+<h2>Ambient Lighting</h2>
+<p>Choose your interior lighting colour.</p>
+<button onclick="document.body.style.setProperty('--light','#c6a56c')">GOLD</button>
+<button onclick="document.body.style.setProperty('--light','#4389ff')">BLUE</button>
+<button onclick="document.body.style.setProperty('--light','#c33c65')">RED</button>
+</div>
+`,
 
-    Climate: `
-        <h1>Climate Control</h1>
-        <br>
-        <p>Air conditioning interface</p>
-    `,
+Settings:`
+<h1>Settings</h1>
+<div class="panel">
+<h2>Display</h2>
+<p>R PLAY system settings</p>
+<button onclick="document.documentElement.requestFullscreen()">FULL SCREEN</button>
+</div>
+<div class="panel">
+<h2>System</h2>
+<p>R PLAY · Version 2.0</p>
+</div>
+`,
 
-    Information: `
-        <h1>Vehicle Information</h1>
-        <br>
-        <p>R PLAY</p>
-        <p>G63 2027 Edition</p>
-        <p>System Version 1.0</p>
-    `
+Climate:`
+<h1>Climate Control</h1>
+<p>Climate demonstration</p>
+<div class="panel">
+<h2>Temperature</h2>
+<p id="temperature">22°C</p>
+<input class="slider" type="range" min="16" max="30" value="22"
+oninput="document.getElementById('temperature').textContent=this.value+'°C'">
+</div>
+`,
+
+Information:`
+<h1>System Information</h1>
+<div class="panel">
+<h2>R PLAY</h2>
+<p>G63 2027 Edition</p>
+<p>Multimedia interface</p>
+<p>Version 2.0</p>
+</div>
+`
+
 };
 
-function openApp(name) {
-    document.getElementById("appTitle").textContent = name.toUpperCase();
-
-    document.getElementById("appContent").innerHTML =
-        descriptions[name] || "<h1>" + name + "</h1>";
-
-    document.getElementById("window").classList.add("show");
+function openPage(name){
+document.getElementById("pageTitle").textContent=name.toUpperCase();
+document.getElementById("pageContent").innerHTML=pages[name]||"";
+document.getElementById("page").classList.add("show");
 }
 
-function home() {
-    document.getElementById("window").classList.remove("show");
+function home(){
+document.getElementById("page").classList.remove("show");
 }
 
 </script>
