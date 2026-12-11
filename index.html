@@ -2,326 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a0d">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>R PLAY | G63 2027</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#080a0d;
-color:#fff;
-font-family:Arial,Helvetica,sans-serif;
-height:100vh;
-overflow:hidden;
-}
-
-button{font-family:inherit}
-
-.dashboard{
-height:100vh;
-width:100%;
-padding:20px 30px;
-background:
-radial-gradient(ellipse at 70% 40%,#252b30 0%,#111519 50%,#080a0d 100%);
-}
-
-.topbar{
-height:65px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #ffffff18;
-}
-
-.logo{
-font-size:27px;
-letter-spacing:6px;
-font-weight:bold;
-}
-
-.logo span{color:#c7a875}
-
-.system{
-color:#888;
-font-size:11px;
-letter-spacing:3px;
-}
-
-.clock{
-font-size:25px;
-font-weight:300;
-}
-
-.date{
-font-size:11px;
-color:#999;
-text-align:right;
-margin-top:4px;
-}
-
-.main{
-height:calc(100% - 120px);
-display:grid;
-grid-template-columns:75px 1fr;
-gap:25px;
-padding-top:20px;
-}
-
-.sidebar{
-border-right:1px solid #ffffff18;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:16px;
-padding-right:15px;
-}
-
-.nav{
-width:48px;
-height:48px;
-border-radius:13px;
-background:#ffffff09;
-border:1px solid #ffffff15;
-color:white;
-font-size:22px;
-cursor:pointer;
-}
-
-.nav.active,.nav:hover{
-background:#b99a6650;
-border-color:#c6a56c;
-}
-
-.content{
-min-width:0;
-display:flex;
-flex-direction:column;
-}
-
-.heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-}
-
-.heading h1{
-font-size:29px;
-font-weight:400;
-letter-spacing:2px;
-}
-
-.heading p{
-font-size:11px;
-color:#999;
-letter-spacing:2px;
-margin-top:7px;
-}
-
-.status{
-font-size:11px;
-color:#bbb;
-text-align:right;
-line-height:2;
-}
-
-.status span{color:#a8d4ad}
-
-.hero{
-flex:1;
-min-height:130px;
-margin-top:18px;
-position:relative;
-overflow:hidden;
-border-radius:16px;
-border:1px solid #ffffff17;
-background:
-linear-gradient(110deg,#242a30,#101419);
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.hero::before{
-content:"";
-position:absolute;
-width:400px;
-height:200px;
-background:#c7a87518;
-filter:blur(70px);
-}
-
-.car-image{
-position:relative;
-width:85%;
-height:90%;
-object-fit:contain;
-filter:drop-shadow(0 20px 25px #000);
-}
-
-.hero-label{
-position:absolute;
-bottom:14px;
-left:18px;
-font-size:10px;
-letter-spacing:3px;
-color:#aaa;
-}
-
-.apps{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:12px;
-margin-top:17px;
-}
-
-.app{
-height:94px;
-border:1px solid #ffffff15;
-border-radius:12px;
-background:linear-gradient(145deg,#252b32,#14191e);
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-gap:9px;
-cursor:pointer;
-transition:.2s;
-}
-
-.app:hover{
-border-color:#c6a56c;
-transform:translateY(-3px);
-}
-
-.icon{
-font-size:25px;
-}
-
-.app span{
-font-size:11px;
-color:#ccc;
-letter-spacing:1px;
-}
-
-.bottom{
-height:38px;
-margin-top:12px;
-border-top:1px solid #ffffff18;
-display:flex;
-align-items:center;
-justify-content:space-between;
-color:#777;
-font-size:10px;
-letter-spacing:1px;
-}
-
+body{background:#080a0d;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+:root{--gold:#c6a56c;--accent:#c6a56c}
+button{cursor:pointer;font-family:inherit;color:white}
+.dashboard{height:100dvh;padding:20px 28px;background:radial-gradient(ellipse at 65% 35%,#30363d,#111519 60%,#080a0d)}
+header{height:65px;border-bottom:1px solid #ffffff20;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:bold;letter-spacing:6px}
+.logo span{color:var(--gold)}
+.time{text-align:right;font-size:23px}
+.date{font-size:10px;color:#999;margin-top:4px}
+.main{height:calc(100% - 105px);display:grid;grid-template-columns:65px 1fr;gap:20px;padding-top:20px}
+.sidebar{border-right:1px solid #ffffff20;display:flex;flex-direction:column;gap:14px;align-items:center;padding-right:12px}
+.nav{width:43px;height:43px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff15;font-size:20px}
+.nav.active,.nav:hover{background:#c6a56c35;border-color:var(--gold)}
+.content{display:flex;flex-direction:column;min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center}
+.heading h1{font-size:27px;font-weight:400}
+.heading p{font-size:10px;color:#999;letter-spacing:2px;margin-top:6px}
+.status{font-size:10px;color:#9ac9a4;text-align:right;line-height:2}
+.hero{flex:1;min-height:80px;margin-top:15px;border-radius:14px;border:1px solid #ffffff20;background:linear-gradient(120deg,#272d33,#101419);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero img{width:85%;height:90%;object-fit:contain;filter:drop-shadow(0 20px 20px #000)}
+.hero-label{position:absolute;bottom:12px;left:17px;color:#aaa;font-size:10px;letter-spacing:3px}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.app{height:83px;background:linear-gradient(145deg,#292f36,#151a1f);border:1px solid #ffffff18;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;transition:.2s}
+.app:hover{border-color:var(--gold);transform:translateY(-2px)}
+.app i{font-size:23px;font-style:normal}
+.app span{font-size:10px;color:#ccc}
+footer{height:30px;border-top:1px solid #ffffff20;margin-top:12px;display:flex;justify-content:space-between;align-items:center;color:#888;font-size:10px}
 .green{color:#8bc99b}
-
-.page{
-position:fixed;
-inset:0;
-z-index:10;
-background:
-radial-gradient(ellipse at 70% 30%,#252c32,#080a0d 75%);
-padding:30px;
-display:none;
-}
-
-.page.show{display:block}
-
-.page-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding-bottom:20px;
-border-bottom:1px solid #ffffff20;
-}
-
-.page-top h2{
-font-weight:400;
-letter-spacing:3px;
-}
-
-.back{
-background:#ffffff12;
-color:white;
-border:1px solid #ffffff25;
-padding:12px 22px;
-border-radius:8px;
-cursor:pointer;
-}
-
-.page-content{
-padding:35px 10px;
-}
-
-.page-content h1{
-font-size:32px;
-font-weight:400;
-margin-bottom:15px;
-}
-
-.page-content p{
-color:#999;
-margin-top:12px;
-}
-
-.panel{
-background:#ffffff09;
-border:1px solid #ffffff15;
-border-radius:12px;
-padding:20px;
-margin-top:15px;
-}
-
-.panel button{
-background:#c6a56c;
-border:0;
-padding:12px 18px;
-border-radius:7px;
-margin:10px 5px 0 0;
-cursor:pointer;
-color:#111;
-}
-
-.slider{
-width:100%;
-margin-top:20px;
-accent-color:#c6a56c;
-}
-
-@media(max-width:700px){
-.dashboard{padding:12px}
-.main{grid-template-columns:48px 1fr;gap:10px}
-.sidebar{padding-right:8px;gap:12px}
-.nav{width:38px;height:38px;font-size:17px}
-.apps{grid-template-columns:repeat(2,1fr);gap:8px}
-.app{height:75px}
+.page{display:none;position:fixed;inset:0;background:radial-gradient(ellipse at 70% 30%,#30363d,#090c10 75%);z-index:10;padding:25px 30px;overflow:auto}
+.page.show{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.page-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding-bottom:18px}
+.page-header h2{font-weight:400;letter-spacing:3px}
+.back{background:#ffffff12;border:1px solid #ffffff25;border-radius:8px;padding:11px 20px}
+.page-body{padding:25px 5px}
+.page-body h1{font-size:29px;font-weight:400;margin-bottom:12px}
+.page-body>p{color:#999;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.card{background:#ffffff0c;border:1px solid #ffffff18;border-radius:12px;padding:20px;min-width:0}
+.card h3{font-size:14px;font-weight:400;margin-bottom:12px}
+.card p{color:#999;font-size:12px;margin:9px 0}
+.action{background:#ffffff12;border:1px solid #ffffff25;padding:10px 14px;border-radius:7px;margin:5px 4px 0 0;font-size:11px}
+.action.selected{background:#c6a56c;color:#111;border-color:#c6a56c}
+input[type=range]{width:100%;accent-color:var(--gold);margin:15px 0}
+select{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:6px}
+.phone-grid{display:grid;grid-template-columns:repeat(3,65px);gap:8px;margin-top:20px}
+.phone-grid button{height:55px;background:#ffffff12;border:1px solid #ffffff20;border-radius:9px;font-size:20px}
+@media(max-width:650px){
+.dashboard{padding:10px}
+.main{grid-template-columns:45px 1fr;gap:8px}
+.sidebar{padding-right:5px;gap:9px}
+.nav{width:35px;height:35px;font-size:16px}
+.apps{grid-template-columns:repeat(4,1fr);gap:5px}
+.app{height:65px;gap:4px}
+.app i{font-size:18px}
+.app span{font-size:8px}
+.logo{font-size:18px}
+.heading h1{font-size:18px}
 .system{display:none}
-.heading h1{font-size:20px}
-.status{font-size:9px}
-.logo{font-size:20px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.page{padding:15px}
 }
 </style>
 </head>
-
 <body>
-
 <div class="dashboard">
-
-<header class="topbar">
+<header>
 <div class="logo">R <span>PLAY</span></div>
 <div class="system">G-CLASS MULTIMEDIA SYSTEM</div>
-<div>
-<div class="clock" id="clock">00:00</div>
-<div class="date" id="date"></div>
-</div>
+<div class="time"><div id="clock">00:00</div><div class="date" id="date"></div></div>
 </header>
-
 <div class="main">
-
 <aside class="sidebar">
 <button class="nav active" onclick="home()">⌂</button>
 <button class="nav" onclick="openPage('Navigation')">⌖</button>
@@ -330,225 +86,124 @@ accent-color:#c6a56c;
 <button class="nav" onclick="openPage('Vehicle')">🚙</button>
 <button class="nav" onclick="openPage('Settings')">⚙</button>
 </aside>
-
 <main class="content">
-
 <div class="heading">
-<div>
-<h1>Good Evening.</h1>
-<p>WELCOME TO YOUR G-CLASS</p>
+<div><h1>Good Evening.</h1><p>WELCOME TO YOUR G-CLASS</p></div>
+<div class="status">● SYSTEM ONLINE<br>AMG G63 · 2027</div>
 </div>
-
-<div class="status">
-<span>● SYSTEM ONLINE</span><br>
-AMG G63 · 2027
-</div>
-</div>
-
 <div class="hero">
-
-<img
-class="car-image"
-src="https://images.unsplash.com/photo-1520031441872-2652dd081352?w=1200"
-alt="Vehicle"
->
-
-<div class="hero-label">
-R PLAY · G63 AMG · 2027
+<img src="https://images.unsplash.com/photo-1520031441872-2652dd081352?w=1200" alt="G-Class">
+<div class="hero-label">R PLAY · G63 AMG · 2027</div>
 </div>
-
-</div>
-
 <div class="apps">
-
-<div class="app" onclick="openPage('Navigation')">
-<div class="icon">🗺️</div>
-<span>Navigation</span>
+<div class="app" onclick="openPage('Navigation')"><i>🗺️</i><span>Navigation</span></div>
+<div class="app" onclick="openPage('Media')"><i>♫</i><span>Media</span></div>
+<div class="app" onclick="openPage('Phone')"><i>☎</i><span>Phone</span></div>
+<div class="app" onclick="openPage('Vehicle')"><i>🚘</i><span>Vehicle</span></div>
+<div class="app" onclick="openPage('Comfort')"><i>✧</i><span>Comfort</span></div>
+<div class="app" onclick="openPage('Settings')"><i>⚙</i><span>Settings</span></div>
+<div class="app" onclick="openPage('Climate')"><i>❄</i><span>Climate</span></div>
+<div class="app" onclick="openPage('Information')"><i>ⓘ</i><span>Information</span></div>
 </div>
-
-<div class="app" onclick="openPage('Media')">
-<div class="icon">♫</div>
-<span>Media</span>
-</div>
-
-<div class="app" onclick="openPage('Phone')">
-<div class="icon">☎</div>
-<span>Phone</span>
-</div>
-
-<div class="app" onclick="openPage('Vehicle')">
-<div class="icon">🚘</div>
-<span>Vehicle</span>
-</div>
-
-<div class="app" onclick="openPage('Comfort')">
-<div class="icon">✧</div>
-<span>Comfort</span>
-</div>
-
-<div class="app" onclick="openPage('Settings')">
-<div class="icon">⚙</div>
-<span>Settings</span>
-</div>
-
-<div class="app" onclick="openPage('Climate')">
-<div class="icon">❄</div>
-<span>Climate</span>
-</div>
-
-<div class="app" onclick="openPage('Information')">
-<div class="icon">ⓘ</div>
-<span>Information</span>
-</div>
-
-</div>
-
-<footer class="bottom">
-<span>R PLAY SYSTEM</span>
-<span class="green">● CONNECTED</span>
-<span>G63 AMG 2027</span>
-</footer>
-
+<footer><span>R PLAY SYSTEM</span><span class="green">● CONNECTED</span><span>G63 AMG 2027</span></footer>
 </main>
 </div>
 </div>
 
 <div class="page" id="page">
-
-<div class="page-top">
-<h2 id="pageTitle">APPLICATION</h2>
-<button class="back" onclick="home()">← HOME</button>
-</div>
-
-<div class="page-content" id="pageContent"></div>
-
+<div class="page-header"><h2 id="pageTitle">APPLICATION</h2><button class="back" onclick="home()">← HOME</button></div>
+<div class="page-body" id="pageBody"></div>
 </div>
 
 <script>
-
-function updateClock(){
-const now=new Date();
-
-document.getElementById("clock").textContent=
-now.toLocaleTimeString("en-GB",{
-hour:"2-digit",
-minute:"2-digit"
-});
-
-document.getElementById("date").textContent=
-now.toLocaleDateString("en-GB",{
-weekday:"long",
-day:"numeric",
-month:"long"
-});
+function clock(){
+let d=new Date();
+document.getElementById('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+document.getElementById('date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 }
+setInterval(clock,1000);clock();
 
-setInterval(updateClock,1000);
-updateClock();
-
-const pages={
-
+const content={
 Navigation:`
-<h1>Navigation</h1>
-<p>Navigation system</p>
-<div class="panel">
-<h2>Where would you like to go?</h2>
-<p>Explore your destinations.</p>
-<button onclick="window.open('https://www.google.com/maps','_blank')">OPEN MAPS</button>
-</div>
-`,
-
+<h1>Navigation</h1><p>Navigation and destination services</p>
+<div class="cards">
+<div class="card"><h3>MAPS</h3><p>Explore your destination</p><button class="action selected" onclick="window.open('https://maps.google.com','_blank')">OPEN MAPS ↗</button></div>
+<div class="card"><h3>DESTINATION</h3><p>Search a destination in Maps.</p><button class="action" onclick="window.open('https://maps.google.com/maps/dir/','_blank')">ROUTE PLANNER</button></div>
+</div>`,
 Media:`
-<h1>Media</h1>
-<p>Your entertainment experience.</p>
-<div class="panel">
-<h2>♫ R PLAY MUSIC</h2>
-<p>Music player</p>
-<audio id="music" controls style="width:100%;margin-top:20px"></audio>
-<p>Choose an audio file from your device using the player.</p>
-</div>
-`,
-
+<h1>Media</h1><p>Entertainment and audio</p>
+<div class="cards">
+<div class="card"><h3>♫ MUSIC PLAYER</h3><p>Select an audio file from your device.</p><input type="file" id="audioFile" accept="audio/*" onchange="loadAudio(this)"><audio id="audio" controls style="width:100%;margin-top:15px"></audio></div>
+<div class="card"><h3>ENTERTAINMENT</h3><p>Your R PLAY media center.</p><button class="action" onclick="window.open('https://music.youtube.com','_blank')">YOUTUBE MUSIC ↗</button></div>
+</div>`,
 Phone:`
-<h1>Phone</h1>
-<p>Phone interface</p>
-<div class="panel">
-<h2>Device connectivity</h2>
-<p>Connect your phone using your device's supported features.</p>
+<h1>Phone</h1><p>Phone interface demonstration</p>
+<div class="cards">
+<div class="card"><h3>PHONE KEYPAD</h3><p id="number">Enter number</p>
+<div class="phone-grid">${[1,2,3,4,5,6,7,8,9,'*',0,'#'].map(n=>`<button onclick="dial('${n}')">${n}</button>`).join('')}</div>
+<button class="action" onclick="document.getElementById('number').textContent='Enter number'">CLEAR</button>
 </div>
-`,
-
+<div class="card"><h3>CALL</h3><p>Demo only. No real calls are placed.</p></div>
+</div>`,
 Vehicle:`
-<h1>Vehicle</h1>
-<p>G63 AMG · 2027</p>
-<div class="panel">
-<h2>Vehicle information</h2>
-<p>Model: G63 AMG</p>
-<p>Edition: 2027</p>
-<p>System: R PLAY</p>
-<p>Note: Demonstration interface.</p>
+<h1>Vehicle</h1><p>G63 AMG · 2027</p>
+<div class="cards">
+<div class="card"><h3>VEHICLE PROFILE</h3><p>Model: AMG G63</p><p>Edition: 2027</p><p>Interface: R PLAY</p></div>
+<div class="card"><h3>DRIVE MODES</h3><p>Select a demonstration mode.</p>
+<button class="action selected" onclick="choose(this)">COMFORT</button><button class="action" onclick="choose(this)">SPORT</button><button class="action" onclick="choose(this)">SPORT+</button><button class="action" onclick="choose(this)">INDIVIDUAL</button>
 </div>
-`,
-
+<div class="card"><h3>VEHICLE STATUS</h3><p>Demo interface. Not connected to a real vehicle.</p></div>
+</div>`,
 Comfort:`
-<h1>Comfort</h1>
-<p>Interior comfort settings</p>
-<div class="panel">
-<h2>Ambient Lighting</h2>
-<p>Choose your interior lighting colour.</p>
-<button onclick="document.body.style.setProperty('--light','#c6a56c')">GOLD</button>
-<button onclick="document.body.style.setProperty('--light','#4389ff')">BLUE</button>
-<button onclick="document.body.style.setProperty('--light','#c33c65')">RED</button>
+<h1>Comfort</h1><p>Interior atmosphere settings</p>
+<div class="cards">
+<div class="card"><h3>AMBIENT LIGHTING</h3><p>Choose a cabin theme.</p>
+<button class="action" onclick="light('#c6a56c')">GOLD</button><button class="action" onclick="light('#4488ff')">BLUE</button><button class="action" onclick="light('#e33b52')">RED</button><button class="action" onclick="light('#a75bdb')">PURPLE</button><button class="action" onclick="light('#35bd91')">GREEN</button>
 </div>
-`,
-
+<div class="card"><h3>SEAT COMFORT</h3><p>Seat heating simulation</p><button class="action" onclick="choose(this)">OFF</button><button class="action" onclick="choose(this)">LEVEL 1</button><button class="action" onclick="choose(this)">LEVEL 2</button><button class="action" onclick="choose(this)">LEVEL 3</button></div>
+<div class="card"><h3>INTERIOR</h3><p>Comfort configuration</p><button class="action" onclick="choose(this)">STANDARD</button><button class="action" onclick="choose(this)">RELAX</button></div>
+</div>`,
 Settings:`
-<h1>Settings</h1>
-<div class="panel">
-<h2>Display</h2>
-<p>R PLAY system settings</p>
-<button onclick="document.documentElement.requestFullscreen()">FULL SCREEN</button>
-</div>
-<div class="panel">
-<h2>System</h2>
-<p>R PLAY · Version 2.0</p>
-</div>
-`,
-
+<h1>Settings</h1><p>R PLAY system configuration</p>
+<div class="cards">
+<div class="card"><h3>DISPLAY</h3><p>Screen brightness</p><input type="range" min="30" max="100" value="100" oninput="document.body.style.filter='brightness('+this.value+'%)'"><button class="action" onclick="document.documentElement.requestFullscreen()">FULL SCREEN</button></div>
+<div class="card"><h3>LANGUAGE</h3><select onchange="alert('Language preference: '+this.value)"><option>English</option><option>العربية</option></select></div>
+<div class="card"><h3>SYSTEM INFORMATION</h3><p>R PLAY</p><p>G63 2027 Edition</p><p>Version 4.0</p></div>
+</div>`,
 Climate:`
-<h1>Climate Control</h1>
-<p>Climate demonstration</p>
-<div class="panel">
-<h2>Temperature</h2>
-<p id="temperature">22°C</p>
-<input class="slider" type="range" min="16" max="30" value="22"
-oninput="document.getElementById('temperature').textContent=this.value+'°C'">
-</div>
-`,
-
+<h1>Climate Control</h1><p>Climate interface demonstration</p>
+<div class="cards">
+<div class="card"><h3>TEMPERATURE</h3><h1 id="temp">22°C</h1><input type="range" min="16" max="30" value="22" oninput="document.getElementById('temp').textContent=this.value+'°C'"></div>
+<div class="card"><h3>FAN SPEED</h3><p id="fan">LEVEL 3</p><input type="range" min="1" max="7" value="3" oninput="document.getElementById('fan').textContent='LEVEL '+this.value"></div>
+<div class="card"><h3>AIR CONDITIONING</h3><button class="action selected" onclick="choose(this)">ON</button><button class="action" onclick="choose(this)">OFF</button></div>
+</div>`,
 Information:`
-<h1>System Information</h1>
-<div class="panel">
-<h2>R PLAY</h2>
-<p>G63 2027 Edition</p>
-<p>Multimedia interface</p>
-<p>Version 2.0</p>
-</div>
-`
-
+<h1>System Information</h1><p>About your entertainment system</p>
+<div class="cards"><div class="card"><h3>R PLAY</h3><p>G63 AMG 2027 Edition</p><p>Version 4.0</p><p>Multimedia demonstration system</p></div></div>`
 };
 
 function openPage(name){
-document.getElementById("pageTitle").textContent=name.toUpperCase();
-document.getElementById("pageContent").innerHTML=pages[name]||"";
-document.getElementById("page").classList.add("show");
+document.getElementById('pageTitle').textContent=name.toUpperCase();
+document.getElementById('pageBody').innerHTML=content[name]||'';
+document.getElementById('page').classList.add('show');
 }
-
-function home(){
-document.getElementById("page").classList.remove("show");
+function home(){document.getElementById('page').classList.remove('show')}
+function light(c){document.documentElement.style.setProperty('--accent',c);document.querySelector('.logo span').style.color=c}
+function choose(btn){
+btn.parentElement.querySelectorAll('.action').forEach(b=>b.classList.remove('selected'));
+btn.classList.add('selected');
 }
-
+function dial(n){
+let el=document.getElementById('number');
+el.textContent=el.textContent==='Enter number'?n:el.textContent+n;
+}
+function loadAudio(input){
+if(input.files[0]){
+let audio=document.getElementById('audio');
+audio.src=URL.createObjectURL(input.files[0]);
+audio.play();
+}
+}
 </script>
-
 </body>
 </html>
