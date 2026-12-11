@@ -2,488 +2,418 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a0d">
-<title>R PLAY — G-Class 2027</title>
-
+<title>R PLAY 7.0</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#080a0d;
- color:#f4f1e9;
- font-family:Arial, sans-serif;
- overflow:hidden;
+*{box-sizing:border-box}
+body{margin:0;background:#080a0d;color:#eee;font-family:Arial,sans-serif}
+button{cursor:pointer;color:inherit;font:inherit}
+.app{height:100vh;display:grid;grid-template-rows:55px 1fr 62px;padding:10px;gap:9px;background:radial-gradient(#20262b,#080a0d 75%)}
+.topbar,.bottom,.sidebar,.content,.right-panel{background:#111519;border:1px solid #30353a;border-radius:13px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#d1b27a}
+.top-center{font-size:11px;letter-spacing:3px;color:#999}
+.top-right{font-size:13px}
+.main{display:grid;grid-template-columns:60px 1fr 225px;gap:9px;min-height:0}
+.sidebar{display:flex;flex-direction:column;align-items:center;padding:8px;gap:9px}
+.sidebtn{width:43px;height:43px;border-radius:10px;background:#1b2025;border:1px solid #353b40;font-size:19px;color:#aaa}
+.sidebtn.active,.sidebtn:hover{color:#d1b27a;border-color:#c5a36d}
+.content{overflow:auto;min-width:0}
+.page{display:none;padding:23px;min-height:100%}
+.page.active{display:block;animation:enter .35s ease}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.title{font-size:22px;font-weight:bold;letter-spacing:2px}
+.sub{font-size:10px;color:#999;letter-spacing:2px;margin:8px 0 22px}
+.home-car{display:flex;justify-content:center;align-items:center;min-height:300px}
+.home-car svg{width:90%;max-width:650px;filter:drop-shadow(0 15px 15px #000)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card,.box,.tile{background:#1b2025;border:1px solid #343a40;border-radius:12px;padding:16px}
+.card small{color:#999;font-size:10px}
+.card strong{display:block;margin-top:9px;font-size:19px}
+.right-panel{padding:13px}
+.panel-title{font-size:10px;color:#c9a96e;letter-spacing:2px;margin:10px 0}
+.box{margin-bottom:10px;font-size:12px}
+.box strong{display:block;font-size:20px;margin-top:8px}
+.bottom{display:flex;justify-content:center;align-items:center;gap:8px;padding:5px}
+.navitem{flex:1;max-width:130px;height:43px;background:transparent;border:1px solid transparent;border-radius:9px;color:#999;font-size:10px}
+.navitem.active,.navitem:hover{background:#29251e;color:#d4b77d;border-color:#806b48}
+/* DIGITAL INSTRUMENT CLUSTER */
+.cluster{
+ background:linear-gradient(145deg,#05080b,#111820);
+ border:2px solid #343b40;border-radius:20px;
+ padding:20px;min-height:420px;
+ box-shadow:inset 0 0 35px #000;
 }
-button{font:inherit;cursor:pointer;color:inherit}
-.app{
- width:100vw;height:100vh;
- padding:12px;
- display:grid;
- grid-template-rows:55px 1fr 65px;
- gap:10px;
- background:radial-gradient(ellipse at 50% 45%,#20252b,#080a0d 75%);
-}
-.topbar{
- display:flex;align-items:center;justify-content:space-between;
- padding:0 22px;
- border:1px solid #292d31;
- border-radius:13px;
- background:#111519;
- animation:fade .7s ease;
-}
-.logo{font-size:22px;font-weight:900;letter-spacing:4px;color:#d5b77c}
-.top-center{color:#999;font-size:12px;letter-spacing:2px}
-.top-right{display:flex;gap:18px;align-items:center;font-size:13px}
-.main{
- min-height:0;
- display:grid;
- grid-template-columns:68px 1fr 245px;
- gap:10px;
-}
-.sidebar,.right-panel{
- background:#111519;
- border:1px solid #292d31;
- border-radius:14px;
- padding:10px;
-}
-.sidebar{display:flex;flex-direction:column;align-items:center;gap:12px}
-.sidebtn{
- width:46px;height:46px;
- border:1px solid #30353a;
- border-radius:12px;
- background:#1a2025;
- color:#aeb2b5;
- font-size:19px;
- transition:.25s;
-}
-.sidebtn.active,.sidebtn:hover{
- color:#d9bc83;
- border-color:#b99a61;
- background:#29251e;
- transform:scale(1.05);
-}
-.content{
- min-width:0;min-height:0;
- overflow:auto;
- border:1px solid #292d31;
- border-radius:14px;
- background:linear-gradient(145deg,#151a1f,#0d1013);
+.cluster-header{display:flex;justify-content:space-between;color:#c3a46d;font-size:11px;letter-spacing:3px}
+.cluster-main{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:10px;margin-top:35px}
+.gauge{text-align:center}
+.gauge-label{font-size:11px;color:#999;letter-spacing:2px;margin-bottom:15px}
+.gauge-circle{
+ width:min(100%,190px);aspect-ratio:1;
+ border-radius:50%;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;
+ border:9px solid #292f34;
+ box-shadow:0 0 15px #000,inset 0 0 20px #000;
  position:relative;
 }
-.page{display:none;padding:25px;height:100%;overflow:auto}
-.page.active{display:block;animation:pageEnter .35s ease both}
-.page-title{
- font-size:22px;font-weight:700;
- letter-spacing:2px;margin-bottom:7px;
+.gauge-circle:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:9px solid transparent;border-top-color:#c4a36b;border-right-color:#c4a36b;transform:rotate(-20deg)}
+.speed-number{font-size:62px;font-weight:300}
+.unit{font-size:11px;color:#999;letter-spacing:2px;margin-top:4px}
+.rpm-number{font-size:45px}
+.center-info{text-align:center}
+.gear{
+ font-size:65px;color:#d0b27c;font-weight:300;
+ text-shadow:0 0 20px #8d7043;
 }
-.subtitle{font-size:11px;color:#858b91;letter-spacing:2px;margin-bottom:24px}
-.home-view{height:100%;display:flex;flex-direction:column}
-.welcome{display:flex;justify-content:space-between;align-items:center}
-.vehicle-area{
- flex:1;display:flex;align-items:center;justify-content:center;
- min-height:170px;position:relative;
+.gear-label{font-size:11px;color:#999;letter-spacing:3px}
+.center-status{margin-top:20px;font-size:11px;color:#8db88c;letter-spacing:2px}
+.cluster-bottom{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;margin-top:35px;
 }
-.vehicle-svg{
- width:min(90%,650px);
- filter:drop-shadow(0 18px 18px #000);
- animation:vehicleReveal 1s ease both;
+.cluster-item{
+ text-align:center;padding:13px 5px;
+ background:#171e24;border:1px solid #303940;border-radius:9px;
 }
-.vehicle-caption{
- position:absolute;bottom:8px;
- color:#b5a17d;font-size:10px;letter-spacing:4px;
+.cluster-item small{display:block;color:#929ba1;font-size:9px;letter-spacing:1px}
+.cluster-item strong{display:block;margin-top:8px;font-size:15px}
+.cluster-controls{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px
 }
-.home-bottom{
- display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
-}
-.info-card{
- background:#1a2025;border:1px solid #30363b;
- padding:15px;border-radius:12px;
- transition:.25s;
-}
-.info-card:hover{transform:translateY(-3px);border-color:#b99a61}
-.info-card small{color:#8e969d;font-size:10px;letter-spacing:1px}
-.info-card strong{display:block;margin-top:9px;font-size:19px}
-.right-panel{display:flex;flex-direction:column;gap:12px;overflow:auto}
-.panel-title{font-size:11px;letter-spacing:2px;color:#b99a61;margin:7px 0}
-.weather{
- padding:16px;border-radius:12px;background:#1a2025;
- border:1px solid #30363b;
-}
-.weather strong{font-size:28px;display:block;margin-top:8px}
-.quick{
- display:flex;justify-content:space-between;align-items:center;
- padding:13px;background:#1a2025;border:1px solid #30363b;
- border-radius:10px;transition:.2s;
-}
-.quick:hover{border-color:#b99a61}
-.quick button{
- border:0;background:transparent;color:#d6b77b;font-size:17px;
-}
-.grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-}
-.tile{
- min-height:115px;padding:17px;
- background:#1a2025;border:1px solid #30363b;
- border-radius:13px;transition:.25s;
- cursor:pointer;
-}
-.tile:hover{transform:translateY(-3px);border-color:#b99a61}
-.tile .icon{font-size:25px;margin-bottom:15px}
-.tile strong{display:block;font-size:13px}
-.tile small{color:#8e969d;font-size:10px;display:block;margin-top:6px}
-.control{
- background:#1a2025;border:1px solid #30363b;
- border-radius:13px;padding:18px;margin-bottom:12px;
-}
-.control label{display:block;font-size:12px;color:#c5c8ca;margin-bottom:12px}
-input[type=range]{width:100%;accent-color:#c8a76c}
-.big-number{font-size:28px;color:#d7ba83}
 .action{
- border:1px solid #a58a5a;background:#29251e;
- padding:12px 18px;border-radius:9px;
- color:#e0c28b;margin:5px;
- transition:.2s;
+ background:#262a2c;border:1px solid #806b48;
+ border-radius:8px;padding:11px 17px;font-size:12px;
 }
-.action:active{transform:scale(.93)}
-.music-box{
- text-align:center;padding:35px 15px;
- background:linear-gradient(140deg,#252b30,#111519);
- border:1px solid #343a40;border-radius:16px;
+.action:hover{background:#403728}
+.gear-buttons{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.gear-btn{
+ width:47px;height:43px;background:#1b2025;
+ border:1px solid #484f55;border-radius:8px;font-size:17px;
 }
-.album{
- width:145px;height:145px;margin:10px auto 25px;
- border-radius:15px;
- display:flex;align-items:center;justify-content:center;
- font-size:60px;
- background:linear-gradient(145deg,#403a2e,#17191b);
- border:1px solid #a88d5e;
-}
-.bottom{
- display:flex;align-items:center;justify-content:center;gap:10px;
- background:#111519;border:1px solid #292d31;border-radius:13px;
- padding:7px;
-}
-.navitem{
- min-width:90px;height:45px;
- border:1px solid transparent;border-radius:9px;
- background:transparent;color:#90979d;font-size:11px;
- transition:.2s;
-}
-.navitem.active,.navitem:hover{
- color:#d9bc83;background:#29251e;border-color:#74603e;
-}
-.toast{
- position:fixed;bottom:90px;left:50%;
- transform:translateX(-50%);
- background:#d1b27a;color:#111;
- padding:12px 20px;border-radius:9px;
- display:none;z-index:10;font-size:12px;
-}
-@keyframes pageEnter{
- from{opacity:0;transform:translateY(12px) scale(.99)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes vehicleReveal{
- from{opacity:0;transform:translateY(20px) scale(.96)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+.gear-btn.active{color:#d6b77b;border-color:#d6b77b;background:#302a20}
+.range{width:100%;accent-color:#c5a36d}
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{cursor:pointer;transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:#b99a61}
+.tile span{font-size:25px;display:block;margin-bottom:12px}
+.tile strong{font-size:13px}
+.tile small{display:block;color:#999;margin-top:7px;font-size:10px}
+.control{background:#1b2025;border:1px solid #343a40;border-radius:12px;padding:18px;margin-bottom:12px}
+.control label{display:block;color:#aaa;font-size:11px;margin-bottom:12px}
+.toast{display:none;position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#d1b27a;color:#111;padding:12px 20px;border-radius:8px;z-index:10;font-size:12px}
 @media(max-width:850px){
- .app{padding:6px;gap:6px;grid-template-rows:45px 1fr 55px}
- .main{grid-template-columns:48px 1fr}
+ .app{padding:5px;gap:5px;grid-template-rows:43px 1fr 54px}
+ .main{grid-template-columns:43px 1fr}
  .right-panel{display:none}
- .sidebar{padding:5px;gap:8px}
- .sidebtn{width:37px;height:37px;font-size:16px}
- .page{padding:15px}
- .home-bottom{grid-template-columns:repeat(2,1fr)}
+ .sidebar{padding:4px;gap:7px}
+ .sidebtn{width:34px;height:36px;font-size:15px}
+ .page{padding:12px}
  .top-center{display:none}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .navitem{min-width:0;flex:1;font-size:9px}
- .vehicle-svg{width:100%}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .cluster{padding:12px;min-height:0}
+ .cluster-main{grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:35px}
+ .gauge-circle{border-width:5px}
+ .gauge-circle:before{inset:-5px;border-width:5px}
+ .speed-number{font-size:clamp(30px,8vw,55px)}
+ .rpm-number{font-size:clamp(24px,6vw,40px)}
+ .gear{font-size:45px}
+ .cluster-bottom{grid-template-columns:repeat(2,1fr);margin-top:25px}
+ .cluster-item{padding:9px 3px}
+ .cluster-controls{margin-top:12px}
+ .action{padding:9px 11px;font-size:10px}
+ .gear-btn{width:38px;height:36px}
+ .navitem{font-size:8px;padding:2px}
+ .tile-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header class="topbar">
  <div class="logo">R PLAY</div>
  <div class="top-center">G-CLASS 2027 · DIGITAL COCKPIT</div>
- <div class="top-right">
-  <span>● ONLINE</span>
-  <span id="clock">12:00</span>
- </div>
+ <div class="top-right"><span>● ONLINE</span> &nbsp; <span id="clock">12:00</span></div>
 </header>
-
 <main class="main">
-
 <aside class="sidebar">
  <button class="sidebtn active" onclick="showPage('home',this)">⌂</button>
+ <button class="sidebtn" onclick="showPage('dashboard',this)">◉</button>
  <button class="sidebtn" onclick="showPage('navigation',this)">⌖</button>
  <button class="sidebtn" onclick="showPage('media',this)">♫</button>
- <button class="sidebtn" onclick="showPage('phone',this)">☎</button>
  <button class="sidebtn" onclick="showPage('vehicle',this)">▣</button>
  <button class="sidebtn" onclick="showPage('comfort',this)">❄</button>
  <button class="sidebtn" onclick="showPage('settings',this)">⚙</button>
 </aside>
-
 <section class="content">
-
 <!-- HOME -->
 <div class="page active" id="home">
- <div class="home-view">
-  <div class="welcome">
-   <div>
-    <div class="page-title">Welcome Back</div>
-    <div class="subtitle">YOUR G-CLASS EXPERIENCE</div>
-   </div>
-   <div style="color:#c8aa73;font-size:12px">AMG · 2027</div>
-  </div>
-
-  <div class="vehicle-area">
-   <svg class="vehicle-svg" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-     <linearGradient id="carPaint" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#555c61"/>
-      <stop offset=".45" stop-color="#252a2e"/>
-      <stop offset="1" stop-color="#090b0d"/>
-     </linearGradient>
-     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#78848b"/>
-      <stop offset="1" stop-color="#151a1e"/>
-     </linearGradient>
-    </defs>
-    <ellipse cx="400" cy="284" rx="310" ry="25" fill="#000" opacity=".65"/>
-    <path d="M120 225 L130 155 Q135 140 165 135 L220 128 L250 75 Q260 60 285 58 L540 58 Q565 58 580 80 L625 133 L680 145 Q705 150 710 180 L715 225 L680 240 L120 240Z" fill="url(#carPaint)" stroke="#777f83" stroke-width="3"/>
-    <path d="M267 78 L535 78 L578 132 L230 132Z" fill="url(#glass)" stroke="#747d81" stroke-width="3"/>
-    <path d="M401 78 L401 132" stroke="#343b40" stroke-width="5"/>
-    <path d="M225 137 L585 137" stroke="#9da2a3" stroke-width="2"/>
-    <path d="M136 166 L180 160 L180 191 L133 192Z" fill="#d5d1b5"/>
-    <path d="M660 163 L704 174 L700 194 L660 190Z" fill="#bd3434"/>
-    <rect x="183" y="145" width="34" height="7" rx="3" fill="#aaa"/>
-    <rect x="598" y="145" width="34" height="7" rx="3" fill="#aaa"/>
-    <path d="M122 218 L713 218" stroke="#9c9c95" stroke-width="3"/>
-    <path d="M330 145 L330 224 M470 145 L470 224" stroke="#444b50" stroke-width="2"/>
-    <rect x="378" y="150" width="45" height="8" rx="3" fill="#aaa"/>
-    <circle cx="255" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
-    <circle cx="255" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
-    <circle cx="255" cy="231" r="9" fill="#b6a078"/>
-    <circle cx="585" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
-    <circle cx="585" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
-    <circle cx="585" cy="231" r="9" fill="#b6a078"/>
-    <path d="M150 250 L690 250" stroke="#b89b67" stroke-width="2" opacity=".5"/>
-    <text x="400" y="310" text-anchor="middle" fill="#b89b67" font-size="13" letter-spacing="6">G-CLASS</text>
-   </svg>
-   <div class="vehicle-caption">MERCEDES-BENZ G-CLASS · 2027</div>
-  </div>
-
-  <div class="home-bottom">
-   <div class="info-card"><small>OUTSIDE TEMP</small><strong>28°C</strong></div>
-   <div class="info-card"><small>DRIVE MODE</small><strong id="driveMode">COMFORT</strong></div>
-   <div class="info-card"><small>CLIMATE</small><strong id="homeTemp">22°C</strong></div>
-   <div class="info-card"><small>VEHICLE STATUS</small><strong style="color:#80b88b">READY</strong></div>
-  </div>
+ <div class="title">Welcome Back</div>
+ <div class="sub">YOUR G-CLASS EXPERIENCE</div>
+ <div class="home-car">
+ <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+ <stop stop-color="#60666a"/><stop offset="1" stop-color="#111518"/>
+ </linearGradient>
+ </defs>
+ <ellipse cx="400" cy="280" rx="310" ry="22" fill="#000"/>
+ <path d="M120 225L130 155Q135 140 165 135L220 128L250 75Q260 60 285 58H540Q565 58 580 80L625 133L680 145Q705 150 710 180L715 225L680 240H120Z" fill="url(#paint)" stroke="#858b8d" stroke-width="3"/>
+ <path d="M267 78H535L578 132H230Z" fill="#252f36" stroke="#858b8d" stroke-width="3"/>
+ <path d="M401 78V132" stroke="#555" stroke-width="5"/>
+ <path d="M136 166L180 160V191L133 192Z" fill="#ddd7bd"/>
+ <path d="M660 163L704 174V194L660 190Z" fill="#bd3434"/>
+ <path d="M330 145V224M470 145V224" stroke="#444" stroke-width="2"/>
+ <path d="M122 218H713" stroke="#aaa" stroke-width="3"/>
+ <circle cx="255" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
+ <circle cx="255" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
+ <circle cx="255" cy="231" r="9" fill="#b6a078"/>
+ <circle cx="585" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
+ <circle cx="585" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
+ <circle cx="585" cy="231" r="9" fill="#b6a078"/>
+ <text x="400" y="310" text-anchor="middle" fill="#b89b67" font-size="13" letter-spacing="6">G-CLASS</text>
+ </svg>
+ </div>
+ <div class="cards">
+ <div class="card"><small>VEHICLE MODEL</small><strong>G 63 AMG</strong></div>
+ <div class="card"><small>MODEL YEAR</small><strong>2027</strong></div>
+ <div class="card"><small>DRIVE MODE</small><strong id="homeMode">COMFORT</strong></div>
+ <div class="card"><small>VEHICLE STATUS</small><strong style="color:#83bb8c">READY</strong></div>
  </div>
 </div>
-
+<!-- DIGITAL DASHBOARD -->
+<div class="page" id="dashboard">
+ <div class="title">Digital Instrument Cluster</div>
+ <div class="sub">G-CLASS 2027 · DRIVER DISPLAY SIMULATION</div>
+ <div class="cluster">
+  <div class="cluster-header">
+   <span>AMG</span><span>R PLAY DIGITAL</span><span id="dashClock">12:00</span>
+  </div>
+  <div class="cluster-main">
+   <div class="gauge">
+    <div class="gauge-label">ENGINE RPM</div>
+    <div class="gauge-circle">
+     <div class="rpm-number" id="rpm">0.8</div>
+     <div class="unit">x1000 RPM</div>
+    </div>
+   </div>
+   <div class="center-info">
+    <div class="gear" id="gearDisplay">P</div>
+    <div class="gear-label">GEAR POSITION</div>
+    <div class="center-status">● VEHICLE READY</div>
+   </div>
+   <div class="gauge">
+    <div class="gauge-label">SPEED</div>
+    <div class="gauge-circle">
+     <div class="speed-number" id="speed">0</div>
+     <div class="unit">KM/H</div>
+    </div>
+   </div>
+  </div>
+  <div class="cluster-bottom">
+   <div class="cluster-item"><small>FUEL LEVEL</small><strong id="fuel">85%</strong></div>
+   <div class="cluster-item"><small>RANGE</small><strong id="range">420 KM</strong></div>
+   <div class="cluster-item"><small>ODOMETER</small><strong id="odo">12,850 KM</strong></div>
+   <div class="cluster-item"><small>ENGINE TEMP</small><strong id="engineTemp">90°C</strong></div>
+  </div>
+ </div>
+ <div class="gear-buttons">
+  <button class="gear-btn active" onclick="changeGear('P',this)">P</button>
+  <button class="gear-btn" onclick="changeGear('R',this)">R</button>
+  <button class="gear-btn" onclick="changeGear('N',this)">N</button>
+  <button class="gear-btn" onclick="changeGear('D',this)">D</button>
+ </div>
+ <div class="cluster-controls">
+  <button class="action" onclick="changeSpeed(-10)">− SPEED</button>
+  <button class="action" onclick="changeSpeed(10)">+ SPEED</button>
+  <button class="action" onclick="resetDriving()">RESET</button>
+ </div>
+ <p style="font-size:10px;color:#858b91;text-align:center;margin-top:12px">
+ DEMONSTRATION ONLY · NOT CONNECTED TO A REAL VEHICLE
+ </p>
+</div>
 <!-- NAVIGATION -->
 <div class="page" id="navigation">
- <div class="page-title">Navigation</div>
- <div class="subtitle">YOUR JOURNEY STARTS HERE</div>
+ <div class="title">Navigation</div>
+ <div class="sub">DESTINATION & ROUTES</div>
  <div class="control">
-  <label>SEARCH DESTINATION</label>
-  <input id="destination" placeholder="Enter destination..."
-   style="width:100%;padding:14px;background:#0d1114;color:white;border:1px solid #444;border-radius:8px">
-  <button class="action" onclick="navigate()">Search Destination</button>
+  <label>DESTINATION</label>
+  <input id="destination" placeholder="Enter destination..." style="width:100%;padding:14px;background:#090d10;color:white;border:1px solid #444;border-radius:8px">
+  <button class="action" onclick="navigate()">SEARCH</button>
  </div>
- <div class="control">
-  <div style="font-size:40px;text-align:center;padding:30px">⌖</div>
-  <div style="text-align:center;color:#999">Navigation Preview</div>
-  <div id="routeMessage" style="text-align:center;margin-top:12px;color:#d5b77c">Ready for your destination</div>
+ <div class="control" style="text-align:center;padding:40px">
+  <div style="font-size:55px">⌖</div>
+  <div id="routeMessage" style="color:#c5a36d;margin-top:15px">Ready for navigation</div>
  </div>
 </div>
-
 <!-- MEDIA -->
 <div class="page" id="media">
- <div class="page-title">Media</div>
- <div class="subtitle">ENTERTAINMENT SYSTEM</div>
- <div class="music-box">
-  <div class="album">♫</div>
-  <div style="font-size:18px;font-weight:bold">R PLAY MUSIC</div>
-  <div style="color:#999;margin-top:7px">Your personal soundtrack</div>
-  <div style="margin:25px auto;width:80%">
-   <input type="range" min="0" max="100" value="45" id="volume">
-  </div>
-  <button class="action" onclick="musicAction('Previous')">|◀</button>
-  <button class="action" onclick="musicAction('Play / Pause')">▶ / ❚❚</button>
-  <button class="action" onclick="musicAction('Next')">▶|</button>
-  <div id="musicStatus" style="margin-top:15px;color:#c8aa73;font-size:12px">MEDIA READY</div>
- </div>
-</div>
-
-<!-- PHONE -->
-<div class="page" id="phone">
- <div class="page-title">Phone</div>
- <div class="subtitle">CONNECTED DEVICES</div>
+ <div class="title">Media</div>
+ <div class="sub">ENTERTAINMENT SYSTEM</div>
  <div class="control" style="text-align:center;padding:35px">
-  <div style="font-size:55px">☎</div>
-  <h3 style="margin:15px">Connect Your Phone</h3>
-  <p style="color:#999;font-size:12px">Phone interface simulation</p>
-  <button class="action" onclick="notify('Phone connection is a demo')">Connect Device</button>
+  <div style="font-size:65px;color:#c5a36d">♫</div>
+  <h2 style="margin:20px">R PLAY MUSIC</h2>
+  <p style="color:#999">Your personal soundtrack</p>
+  <br>
+  <button class="action" onclick="music('Previous')">|◀</button>
+  <button class="action" onclick="music('Play / Pause')">▶ / ❚❚</button>
+  <button class="action" onclick="music('Next')">▶|</button>
+  <p id="musicStatus" style="margin-top:20px;color:#c5a36d">MEDIA READY</p>
+  <label style="display:block;margin-top:25px">VOLUME</label>
+  <input type="range" min="0" max="100" value="50" class="range">
  </div>
 </div>
-
 <!-- VEHICLE -->
 <div class="page" id="vehicle">
- <div class="page-title">Vehicle</div>
- <div class="subtitle">VEHICLE SETTINGS</div>
- <div class="grid">
-  <div class="tile" onclick="notify('Vehicle information')"><div class="icon">🚙</div><strong>Vehicle Info</strong><small>Model & specifications</small></div>
-  <div class="tile" onclick="setDrive('COMFORT')"><div class="icon">◈</div><strong>Comfort Mode</strong><small>Balanced driving</small></div>
-  <div class="tile" onclick="setDrive('SPORT')"><div class="icon">⚡</div><strong>Sport Mode</strong><small>Dynamic driving</small></div>
-  <div class="tile" onclick="setDrive('INDIVIDUAL')"><div class="icon">⚙</div><strong>Individual</strong><small>Personal settings</small></div>
-  <div class="tile" onclick="notify('Vehicle status: Ready')"><div class="icon">✓</div><strong>Vehicle Status</strong><small>All systems ready</small></div>
-  <div class="tile" onclick="notify('Off-road information demo')"><div class="icon">⛰</div><strong>Off-road</strong><small>Off-road information</small></div>
+ <div class="title">Vehicle</div>
+ <div class="sub">G-CLASS VEHICLE SETTINGS</div>
+ <div class="tile-grid">
+  <div class="tile" onclick="notify('Vehicle information')"><span>🚙</span><strong>Vehicle Info</strong><small>Specifications</small></div>
+  <div class="tile" onclick="driveMode('COMFORT')"><span>◈</span><strong>Comfort</strong><small>Comfort driving</small></div>
+  <div class="tile" onclick="driveMode('SPORT')"><span>⚡</span><strong>Sport</strong><small>Sport driving</small></div>
+  <div class="tile" onclick="driveMode('INDIVIDUAL')"><span>⚙</span><strong>Individual</strong><small>Personal setup</small></div>
+  <div class="tile" onclick="notify('Off-road mode simulation')"><span>⛰</span><strong>Off-road</strong><small>Terrain settings</small></div>
+  <div class="tile" onclick="notify('Vehicle status: Ready')"><span>✓</span><strong>Status</strong><small>Vehicle condition</small></div>
  </div>
 </div>
-
-<!-- COMFORT -->
+<!-- CLIMATE -->
 <div class="page" id="comfort">
- <div class="page-title">Climate Control</div>
- <div class="subtitle">PERSONAL COMFORT</div>
+ <div class="title">Climate Control</div>
+ <div class="sub">PERSONAL COMFORT</div>
  <div class="control">
-  <label>DRIVER TEMPERATURE</label>
-  <div class="big-number" id="tempValue">22°C</div>
-  <input type="range" min="16" max="30" value="22" id="temperature" oninput="changeTemp(this.value)">
-  <div style="display:flex;justify-content:space-between;color:#888;font-size:11px;margin-top:7px"><span>16°C</span><span>30°C</span></div>
+  <label>TEMPERATURE</label>
+  <div style="font-size:38px;color:#d3b47b" id="tempValue">22°C</div>
+  <input type="range" min="16" max="30" value="22" class="range" oninput="changeTemp(this.value)">
  </div>
- <div class="grid">
-  <div class="tile" onclick="notify('A/C toggled')"><div class="icon">❄</div><strong>A/C</strong><small>Air conditioning</small></div>
-  <div class="tile" onclick="notify('Air circulation toggled')"><div class="icon">↻</div><strong>Circulation</strong><small>Air circulation</small></div>
-  <div class="tile" onclick="notify('Seat heating demo')"><div class="icon">♨</div><strong>Seat Heating</strong><small>Seat comfort</small></div>
-  <div class="tile" onclick="notify('Ventilation demo')"><div class="icon">≋</div><strong>Ventilation</strong><small>Air flow</small></div>
+ <div class="tile-grid">
+  <div class="tile" onclick="notify('A/C toggled')"><span>❄</span><strong>Air Conditioning</strong></div>
+  <div class="tile" onclick="notify('Air circulation toggled')"><span>↻</span><strong>Air Circulation</strong></div>
+  <div class="tile" onclick="notify('Seat heating demo')"><span>♨</span><strong>Seat Heating</strong></div>
+  <div class="tile" onclick="notify('Ventilation demo')"><span>≋</span><strong>Ventilation</strong></div>
  </div>
 </div>
-
 <!-- SETTINGS -->
 <div class="page" id="settings">
- <div class="page-title">Settings</div>
- <div class="subtitle">SYSTEM PREFERENCES</div>
+ <div class="title">Settings</div>
+ <div class="sub">SYSTEM PREFERENCES</div>
  <div class="control">
   <label>SCREEN BRIGHTNESS</label>
-  <input type="range" min="20" max="100" value="85" oninput="brightness(this.value)">
+  <input type="range" min="30" max="100" value="85" class="range" oninput="document.querySelector('.content').style.filter='brightness('+this.value+'%)'">
  </div>
  <div class="control">
   <label>AMBIENT LIGHTING</label>
-  <button class="action" onclick="setLight('#c8aa73')">GOLD</button>
-  <button class="action" onclick="setLight('#6496ce')">BLUE</button>
-  <button class="action" onclick="setLight('#bd6d78')">RED</button>
-  <button class="action" onclick="setLight('#8bb58c')">GREEN</button>
+  <button class="action" onclick="ambient('#c5a36d')">GOLD</button>
+  <button class="action" onclick="ambient('#6496ce')">BLUE</button>
+  <button class="action" onclick="ambient('#bd6d78')">RED</button>
+  <button class="action" onclick="ambient('#8bb58c')">GREEN</button>
  </div>
  <div class="control">
-  <label>SYSTEM INFORMATION</label>
-  <p style="color:#aaa;font-size:13px;line-height:2">
-   R PLAY Version: 6.0<br>
-   Vehicle Interface: G-Class 2027<br>
-   Display: Digital Cockpit<br>
-   Status: Operational
+  <p style="line-height:2;color:#aaa;font-size:12px">
+   R PLAY VERSION: 7.0<br>
+   VEHICLE: G-CLASS 2027<br>
+   DISPLAY: DIGITAL COCKPIT<br>
+   SYSTEM: OPERATIONAL
   </p>
  </div>
 </div>
-
 </section>
-
-<!-- RIGHT PANEL -->
 <aside class="right-panel">
  <div class="panel-title">VEHICLE INFORMATION</div>
- <div class="weather">
-  <small style="color:#999">OUTSIDE TEMPERATURE</small>
-  <strong>28°</strong>
-  <small style="color:#aaa">Ajman · UAE</small>
- </div>
+ <div class="box">OUTSIDE TEMPERATURE<strong>28°C</strong><small style="color:#999">AJMAN · UAE</small></div>
  <div class="panel-title">QUICK CONTROLS</div>
- <div class="quick"><span>Ambient Lighting</span><button onclick="notify('Ambient lighting settings')">✦</button></div>
- <div class="quick"><span>Climate Control</span><button onclick="showPage('comfort')">❄</button></div>
- <div class="quick"><span>Drive Mode</span><button onclick="setDrive('SPORT')">◈</button></div>
- <div class="panel-title">SYSTEM STATUS</div>
- <div class="quick"><span>System</span><span style="color:#82bd8b">● Ready</span></div>
- <div class="quick"><span>Connection</span><span style="color:#82bd8b">● Active</span></div>
+ <div class="box">DRIVE MODE<strong id="rightMode">COMFORT</strong></div>
+ <div class="box">CLIMATE<strong id="rightTemp">22°C</strong></div>
+ <div class="box">SYSTEM STATUS<strong style="color:#80b88b">● READY</strong></div>
 </aside>
-
 </main>
-
 <footer class="bottom">
  <button class="navitem active" onclick="showPage('home',this)">⌂ HOME</button>
+ <button class="navitem" onclick="showPage('dashboard',this)">◉ DASHBOARD</button>
  <button class="navitem" onclick="showPage('navigation',this)">⌖ MAP</button>
  <button class="navitem" onclick="showPage('media',this)">♫ MEDIA</button>
- <button class="navitem" onclick="showPage('phone',this)">☎ PHONE</button>
  <button class="navitem" onclick="showPage('vehicle',this)">▣ VEHICLE</button>
  <button class="navitem" onclick="showPage('comfort',this)">❄ CLIMATE</button>
 </footer>
-
 <div class="toast" id="toast"></div>
 </div>
-
 <script>
+let currentSpeed=0;
+let fuel=85;
+let odometer=12850;
 function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
-
+ document.getElementById(id).classList.add('active');
  document.querySelectorAll('.sidebtn,.navitem').forEach(b=>b.classList.remove('active'));
  document.querySelectorAll('[onclick*="showPage"]').forEach(b=>{
   if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
  });
 }
-
 function updateClock(){
- const now=new Date();
- document.getElementById('clock').textContent=
- now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
+ let now=new Date();
+ let time=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
+ document.getElementById('clock').textContent=time;
+ document.getElementById('dashClock').textContent=time;
 }
 setInterval(updateClock,1000);
 updateClock();
-
 function notify(message){
- const toast=document.getElementById('toast');
- toast.textContent=message;
- toast.style.display='block';
+ let t=document.getElementById('toast');
+ t.textContent=message;
+ t.style.display='block';
  clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.style.display='none',2300);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2200);
 }
-
-function changeTemp(value){
- document.getElementById('tempValue').textContent=value+'°C';
- document.getElementById('homeTemp').textContent=value+'°C';
+function changeGear(gear,button){
+ document.getElementById('gearDisplay').textContent=gear;
+ document.querySelectorAll('.gear-btn').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ if(gear!=='D')changeSpeed(-currentSpeed);
+ notify('Gear: '+gear);
 }
-
-function setDrive(mode){
- document.getElementById('driveMode').textContent=mode;
- notify('Drive mode: '+mode);
-}
-
-function musicAction(action){
- document.getElementById('musicStatus').textContent=action.toUpperCase();
-}
-
-function brightness(value){
- document.querySelector('.content').style.filter='brightness('+value+'%)';
-}
-
-function setLight(color){
- document.documentElement.style.setProperty('--ambient',color);
- document.querySelector('.logo').style.color=color;
- notify('Ambient lighting changed');
-}
-
-function navigate(){
- const destination=document.getElementById('destination').value.trim();
- if(!destination){
-  notify('Enter a destination first');
+function changeSpeed(amount){
+ let gear=document.getElementById('gearDisplay').textContent;
+ if(gear!=='D' && amount>0){
+  notify('Select D to increase speed');
   return;
  }
+ currentSpeed=Math.max(0,Math.min(240,currentSpeed+amount));
+ document.getElementById('speed').textContent=currentSpeed;
+ document.getElementById('rpm').textContent=(0.8+currentSpeed/70).toFixed(1);
+ if(amount>0 && currentSpeed>0){
+  odometer+=0.1;
+  document.getElementById('odo').textContent=odometer.toFixed(1)+' KM';
+ }
+}
+function resetDriving(){
+ currentSpeed=0;
+ document.getElementById('speed').textContent='0';
+ document.getElementById('rpm').textContent='0.8';
+ document.getElementById('gearDisplay').textContent='P';
+ document.querySelectorAll('.gear-btn').forEach(b=>b.classList.remove('active'));
+ document.querySelector('.gear-btn').classList.add('active');
+ notify('Dashboard reset');
+}
+function driveMode(mode){
+ document.getElementById('homeMode').textContent=mode;
+ document.getElementById('rightMode').textContent=mode;
+ notify('Drive mode: '+mode);
+}
+function changeTemp(value){
+ document.getElementById('tempValue').textContent=value+'°C';
+ document.getElementById('rightTemp').textContent=value+'°C';
+}
+function music(action){
+ document.getElementById('musicStatus').textContent=action.toUpperCase();
+}
+function ambient(color){
+ document.querySelector('.logo').style.color=color;
+ document.querySelectorAll('.page-title').forEach(el=>el.style.color=color);
+ notify('Ambient lighting changed');
+}
+function navigate(){
+ let destination=document.getElementById('destination').value.trim();
+ if(!destination){notify('Enter a destination');return;}
  document.getElementById('routeMessage').textContent='Destination: '+destination;
  notify('Destination saved in demo');
 }
