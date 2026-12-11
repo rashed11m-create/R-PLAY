@@ -2,113 +2,125 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080a0d">
-<title>R PLAY 8.0 | G-Class 2027</title>
+<title>R PLAY | G-Class 2027</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080a0d;color:#eee;font-family:Arial,sans-serif}
-button{cursor:pointer;color:inherit;font:inherit}
-.app{height:100vh;display:grid;grid-template-rows:55px 1fr 62px;padding:10px;gap:9px;background:radial-gradient(#20262b,#080a0d 75%)}
-.topbar,.bottom,.sidebar,.content,.right-panel{background:#111519;border:1px solid #30353a;border-radius:13px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:23px;font-weight:900;letter-spacing:4px;color:#d1b27a}
-.top-center{font-size:11px;letter-spacing:3px;color:#999}
-.top-right{font-size:13px}
-.main{display:grid;grid-template-columns:60px 1fr 225px;gap:9px;min-height:0}
-.sidebar{display:flex;flex-direction:column;align-items:center;padding:8px;gap:9px}
-.sidebtn{width:43px;height:43px;border-radius:10px;background:#1b2025;border:1px solid #353b40;font-size:19px;color:#aaa}
-.sidebtn.active,.sidebtn:hover{color:#d1b27a;border-color:#c5a36d}
-.content{overflow:auto;min-width:0}
-.page{display:none;padding:23px;min-height:100%}
-.page.active{display:block;animation:enter .35s ease}
-@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.title{font-size:22px;font-weight:bold;letter-spacing:2px}
-.sub{font-size:10px;color:#999;letter-spacing:2px;margin:8px 0 22px}
-.home-car{display:flex;justify-content:center;align-items:center;min-height:300px}
-.home-car svg{width:90%;max-width:650px;filter:drop-shadow(0 15px 15px #000)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.card,.box,.tile{background:#1b2025;border:1px solid #343a40;border-radius:12px;padding:16px}
-.card small{color:#999;font-size:10px}
-.card strong{display:block;margin-top:9px;font-size:19px}
-.right-panel{padding:13px;overflow:auto}
-.panel-title{font-size:10px;color:#c9a96e;letter-spacing:2px;margin:10px 0}
-.box{margin-bottom:10px;font-size:12px}
-.box strong{display:block;font-size:20px;margin-top:8px}
-.bottom{display:flex;justify-content:center;align-items:center;gap:8px;padding:5px}
-.navitem{flex:1;max-width:130px;height:43px;background:transparent;border:1px solid transparent;border-radius:9px;color:#999;font-size:10px}
-.navitem.active,.navitem:hover{background:#29251e;color:#d4b77d;border-color:#806b48}
-
-/* DIGITAL CLUSTER */
-.cluster{
- background:linear-gradient(145deg,#05080b,#111820);
- border:2px solid #343b40;border-radius:20px;
- padding:18px;min-height:400px;
- box-shadow:inset 0 0 35px #000;
+body{
+ margin:0;background:#080a0d;color:#f5f5f5;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow:hidden
 }
-.cluster-header{display:flex;justify-content:space-between;color:#c3a46d;font-size:11px;letter-spacing:3px}
-.gauges{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px;margin-top:22px}
-.gauge{text-align:center;min-width:0}
-.gauge-label{font-size:10px;color:#999;letter-spacing:2px;margin-bottom:8px}
-.gauge svg{width:100%;max-width:205px;overflow:visible}
-.gauge-number{font-size:42px;font-weight:300;fill:#fff}
-.gauge-unit{font-size:10px;fill:#999;letter-spacing:2px}
-.needle{transform-origin:100px 100px;transition:transform .45s ease}
-.center-info{text-align:center}
-.gear{font-size:65px;color:#d0b27c;font-weight:300;text-shadow:0 0 20px #8d7043}
-.gear-label{font-size:10px;color:#999;letter-spacing:3px}
-.engine-status{font-size:10px;color:#85b98c;margin-top:16px;letter-spacing:2px}
-.cluster-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-.cluster-item{text-align:center;padding:11px 4px;background:#171e24;border:1px solid #303940;border-radius:9px}
-.cluster-item small{display:block;color:#929ba1;font-size:9px;letter-spacing:1px}
-.cluster-item strong{display:block;margin-top:8px;font-size:14px}
-.indicator-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:17px;font-size:11px}
-.indicator{color:#626b70}
-.indicator.on{color:#e2b76d;text-shadow:0 0 9px #d1a04e}
-.indicator.danger{color:#f05c52;text-shadow:0 0 8px #e43d32}
-.cluster-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
-.gear-buttons{display:flex;justify-content:center;gap:8px;margin-top:13px}
-.gear-btn{width:44px;height:39px;background:#1b2025;border:1px solid #484f55;border-radius:8px;font-size:16px}
-.gear-btn.active{color:#d6b77b;border-color:#d6b77b;background:#302a20}
-.action{background:#262a2c;border:1px solid #806b48;border-radius:8px;padding:10px 15px;font-size:11px}
-.action:hover{background:#403728}
-.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{cursor:pointer;transition:.2s}
-.tile:hover{transform:translateY(-3px);border-color:#b99a61}
-.tile span{font-size:25px;display:block;margin-bottom:12px}
-.tile strong{font-size:13px}
-.tile small{display:block;color:#999;margin-top:7px;font-size:10px}
-.control{background:#1b2025;border:1px solid #343a40;border-radius:12px;padding:18px;margin-bottom:12px}
-.control label{display:block;color:#aaa;font-size:11px;margin-bottom:12px}
-.range{width:100%;accent-color:#c5a36d}
-.status-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.status-box{background:#171e24;border:1px solid #343a40;padding:15px;border-radius:10px}
-.status-box small{color:#999;font-size:10px}
-.status-box strong{display:block;margin-top:8px}
-.toast{display:none;position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#d1b27a;color:#111;padding:12px 20px;border-radius:8px;z-index:10;font-size:12px}
+button{cursor:pointer;color:inherit}
+.app{height:100vh;display:flex;flex-direction:column}
+.top{
+ height:48px;display:flex;align-items:center;
+ justify-content:space-between;padding:0 22px;
+ background:#101317;border-bottom:1px solid #292d31;
+ letter-spacing:2px;font-size:12px
+}
+.logo{font-size:19px;font-weight:900;letter-spacing:4px}
+.logo span{color:#d6ad65}
+.status{color:#aaa;display:flex;gap:18px}
+.main{display:flex;flex:1;min-height:0}
+.sidebar{
+ width:76px;background:#101317;border-right:1px solid #292d31;
+ display:flex;flex-direction:column;align-items:center;
+ padding:18px 8px;gap:12px
+}
+.nav{
+ width:48px;height:48px;border:1px solid #292d31;
+ background:#171c21;border-radius:12px;font-size:19px
+}
+.nav.active{border-color:#c6a166;color:#d6ad65;background:#27231d}
+.content{flex:1;min-width:0;padding:20px;overflow:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.heading h1{font-size:20px;letter-spacing:3px;margin:0}
+.heading small{color:#999;letter-spacing:2px}
+.panel{
+ background:linear-gradient(145deg,#171c21,#0e1115);
+ border:1px solid #30353a;border-radius:16px;padding:18px;
+ box-shadow:0 15px 35px #0005
+}
+.dashboard{display:grid;grid-template-columns:1fr 1fr 250px;gap:16px}
+.gauge-panel{min-width:0}
+.gauge-title{color:#aaa;text-align:center;letter-spacing:3px;font-size:12px}
+.gauge{width:100%;max-width:340px;display:block;margin:auto}
+.gauge-bg{fill:none;stroke:#252b30;stroke-width:15}
+.gauge-progress{fill:none;stroke:#c8a36a;stroke-width:15;stroke-linecap:round}
+.tick{stroke:#777;stroke-width:2}
+.gauge-number{fill:#fff;font-size:13px;text-anchor:middle}
+.gauge-value{fill:#fff;font-size:43px;text-anchor:middle;font-weight:bold}
+.gauge-unit{fill:#999;font-size:12px;text-anchor:middle;letter-spacing:2px}
+.needle{stroke:#e4bd7b;stroke-width:4;stroke-linecap:round}
+.needle-dot{fill:#e4bd7b}
+.gauge-bottom{text-align:center;color:#aaa;font-size:12px;letter-spacing:2px;margin-top:-8px}
+.gauge-bottom strong{color:#fff;font-size:18px}
+.center-info{display:flex;flex-direction:column;gap:12px}
+.gearbox{display:flex;justify-content:space-between;gap:5px;margin-top:12px}
+.gear{
+ flex:1;padding:12px 0;border:1px solid #393e43;
+ background:#11161a;border-radius:8px;color:#999;font-weight:bold
+}
+.gear.active{background:#c8a36a;color:#111;border-color:#c8a36a}
+.engine{
+ width:100%;padding:15px;border:1px solid #c8a36a;
+ border-radius:9px;background:#c8a36a;color:#111;
+ font-weight:bold;letter-spacing:2px
+}
+.metric{
+ display:flex;justify-content:space-between;
+ padding:11px 0;border-bottom:1px solid #292e33;
+ font-size:13px;color:#aaa
+}
+.metric strong{color:#eee}
+.progress{height:5px;background:#30353a;border-radius:8px;margin-top:7px}
+.progress i{display:block;height:100%;background:#c8a36a;border-radius:8px}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.control{
+ padding:13px 8px;background:#171c21;border:1px solid #353a3f;
+ border-radius:9px;font-size:12px;letter-spacing:1px
+}
+.control:active{background:#c8a36a;color:#111}
+.bottom{
+ height:45px;background:#101317;border-top:1px solid #292d31;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;color:#999;font-size:11px;letter-spacing:2px
+}
+.page{display:none}.page.active{display:block}
+.home-hero{
+ min-height:380px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ background:radial-gradient(ellipse,#34302a 0%,#15191d 48%,#0c0f12 80%);
+ border:1px solid #30353a;border-radius:18px
+}
+.home-hero h1{font-size:clamp(30px,6vw,65px);letter-spacing:8px;margin:8px}
+.home-hero p{color:#aaa;letter-spacing:4px}
+.car-art{font-size:100px;margin:20px}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.tile{padding:20px;background:#171c21;border:1px solid #30353a;border-radius:12px}
+.tile h3{color:#c8a36a;font-size:12px;letter-spacing:2px}
+.tile p{font-size:20px;margin-bottom:0}
+.setting-row{padding:18px 0;border-bottom:1px solid #30353a;display:flex;justify-content:space-between;align-items:center}
+select,input{background:#171c21;color:white;border:1px solid #555;padding:10px;border-radius:7px}
+.media-button{padding:15px 20px;background:#c8a36a;color:#111;border:0;border-radius:8px;font-weight:bold}
 @media(max-width:850px){
- .app{padding:5px;gap:5px;grid-template-rows:43px 1fr 54px}
- .main{grid-template-columns:43px 1fr}
- .right-panel{display:none}
- .sidebar{padding:4px;gap:7px}
- .sidebtn{width:34px;height:36px;font-size:15px}
- .page{padding:12px}
- .top-center{display:none}
- .cards{grid-template-columns:repeat(2,1fr)}
- .cluster{padding:10px;min-height:0}
- .gauges{gap:2px;margin-top:28px}
- .gauge svg{width:100%}
- .gauge-number{font-size:35px}
- .gear{font-size:43px}
- .cluster-bottom{grid-template-columns:repeat(2,1fr);margin-top:16px}
- .cluster-item{padding:9px 3px}
- .cluster-controls{margin-top:10px}
- .action{padding:9px 10px;font-size:10px}
- .gear-btn{width:36px;height:34px}
- .navitem{font-size:8px;padding:2px}
- .tile-grid{grid-template-columns:repeat(2,1fr)}
- .indicator-row{gap:9px;font-size:9px}
+ .dashboard{grid-template-columns:1fr 1fr}
+ .center-info{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+ .controls{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ .top{padding:0 10px}.status{gap:7px;font-size:10px}
+ .sidebar{width:55px;padding:12px 4px;gap:9px}
+ .nav{width:42px;height:42px;font-size:16px}
+ .content{padding:12px}
+ .dashboard{grid-template-columns:1fr}
+ .center-info{grid-column:auto;display:flex}
+ .card-grid{grid-template-columns:1fr 1fr}
+ .heading h1{font-size:16px}
+ .bottom{padding:0 10px;font-size:9px}
 }
 </style>
 </head>
@@ -116,425 +128,341 @@ button{cursor:pointer;color:inherit;font:inherit}
 <body>
 <div class="app">
 
-<header class="topbar">
- <div class="logo">R PLAY</div>
- <div class="top-center">G-CLASS 2027 · DIGITAL COCKPIT</div>
- <div class="top-right">● ONLINE &nbsp; <span id="clock">12:00</span></div>
+<header class="top">
+ <div class="logo">R <span>PLAY</span></div>
+ <div class="status">
+  <span id="clock">12:00</span>
+  <span>● ONLINE</span>
+  <span>G 63</span>
+ </div>
 </header>
 
-<main class="main">
+<div class="main">
 
-<aside class="sidebar">
- <button class="sidebtn active" onclick="showPage('home')">⌂</button>
- <button class="sidebtn" onclick="showPage('dashboard')">◉</button>
- <button class="sidebtn" onclick="showPage('navigation')">⌖</button>
- <button class="sidebtn" onclick="showPage('media')">♫</button>
- <button class="sidebtn" onclick="showPage('vehicle')">▣</button>
- <button class="sidebtn" onclick="showPage('comfort')">❄</button>
- <button class="sidebtn" onclick="showPage('settings')">⚙</button>
-</aside>
+<nav class="sidebar">
+ <button class="nav active" onclick="showPage('home',this)">⌂</button>
+ <button class="nav" onclick="showPage('dashboard',this)">◉</button>
+ <button class="nav" onclick="showPage('vehicle',this)">🚙</button>
+ <button class="nav" onclick="showPage('climate',this)">❄</button>
+ <button class="nav" onclick="showPage('media',this)">♫</button>
+ <button class="nav" onclick="showPage('settings',this)">⚙</button>
+</nav>
 
-<section class="content">
+<main class="content">
 
-<div class="page active" id="home">
- <div class="title">Welcome Back</div>
- <div class="sub">YOUR G-CLASS EXPERIENCE</div>
-
- <div class="home-car">
- <svg viewBox="0 0 800 340">
- <defs>
- <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
- <stop stop-color="#60666a"/><stop offset="1" stop-color="#111518"/>
- </linearGradient>
- </defs>
- <ellipse cx="400" cy="280" rx="310" ry="22" fill="#000"/>
- <path d="M120 225L130 155Q135 140 165 135L220 128L250 75Q260 60 285 58H540Q565 58 580 80L625 133L680 145Q705 150 710 180L715 225L680 240H120Z" fill="url(#paint)" stroke="#858b8d" stroke-width="3"/>
- <path d="M267 78H535L578 132H230Z" fill="#252f36" stroke="#858b8d" stroke-width="3"/>
- <path d="M401 78V132" stroke="#555" stroke-width="5"/>
- <path d="M136 166L180 160V191L133 192Z" fill="#ddd7bd"/>
- <path d="M660 163L704 174V194L660 190Z" fill="#bd3434"/>
- <path d="M330 145V224M470 145V224" stroke="#444" stroke-width="2"/>
- <path d="M122 218H713" stroke="#aaa" stroke-width="3"/>
- <circle cx="255" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
- <circle cx="255" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
- <circle cx="255" cy="231" r="9" fill="#b6a078"/>
- <circle cx="585" cy="231" r="54" fill="#090a0b" stroke="#74797b" stroke-width="5"/>
- <circle cx="585" cy="231" r="30" fill="#343a3e" stroke="#999" stroke-width="3"/>
- <circle cx="585" cy="231" r="9" fill="#b6a078"/>
- <text x="400" y="310" text-anchor="middle" fill="#b89b67" font-size="13" letter-spacing="6">G-CLASS</text>
- </svg>
+<section class="page active" id="home">
+ <div class="heading">
+  <h1>WELCOME TO R PLAY</h1>
+  <small>MODEL YEAR 2027</small>
  </div>
-
- <div class="cards">
- <div class="card"><small>VEHICLE MODEL</small><strong>G 63 AMG</strong></div>
- <div class="card"><small>MODEL YEAR</small><strong>2027</strong></div>
- <div class="card"><small>DRIVE MODE</small><strong id="homeMode">COMFORT</strong></div>
- <div class="card"><small>VEHICLE STATUS</small><strong style="color:#83bb8c">READY</strong></div>
+ <div class="home-hero">
+  <p>THE NEW GENERATION</p>
+  <h1>G-CLASS</h1>
+  <div class="car-art">🚙</div>
+  <p>R PLAY DIGITAL EXPERIENCE</p>
+  <button class="engine" onclick="showPage('dashboard',document.querySelectorAll('.nav')[1])">OPEN COCKPIT →</button>
  </div>
-</div>
-
-<!-- DASHBOARD -->
-<div class="page" id="dashboard">
- <div class="title">AMG Instrument Cluster</div>
- <div class="sub">G-CLASS 2027 · DIGITAL DRIVER DISPLAY</div>
-
- <div class="cluster">
-  <div class="cluster-header">
-   <span>AMG</span><span>R PLAY DIGITAL</span><span id="dashClock">12:00</span>
-  </div>
-
-  <div class="gauges">
-
-   <div class="gauge">
-    <div class="gauge-label">ENGINE RPM</div>
-    <svg viewBox="0 0 200 200">
-     <circle cx="100" cy="100" r="79" fill="#10161b" stroke="#333c43" stroke-width="8"/>
-     <path d="M44 145 A75 75 0 1 1 156 145" fill="none" stroke="#c2a06b" stroke-width="5" stroke-dasharray="3 5"/>
-     <g id="rpmNeedle" class="needle">
-      <path d="M96 100 L100 33 L104 100Z" fill="#d8bd8d"/>
-      <circle cx="100" cy="100" r="7" fill="#d8bd8d"/>
-     </g>
-     <text x="100" y="140" text-anchor="middle" class="gauge-number" id="rpm">0.8</text>
-     <text x="100" y="158" text-anchor="middle" class="gauge-unit">x1000 RPM</text>
-    </svg>
-   </div>
-
-   <div class="center-info">
-    <div class="gear" id="gearDisplay">P</div>
-    <div class="gear-label">GEAR POSITION</div>
-    <div class="engine-status" id="engineStatus">● ENGINE OFF</div>
-    <button class="action" style="margin-top:18px" onclick="toggleEngine()" id="engineButton">START ENGINE</button>
-   </div>
-
-   <div class="gauge">
-    <div class="gauge-label">SPEED</div>
-    <svg viewBox="0 0 200 200">
-     <circle cx="100" cy="100" r="79" fill="#10161b" stroke="#333c43" stroke-width="8"/>
-     <path d="M44 145 A75 75 0 1 1 156 145" fill="none" stroke="#c2a06b" stroke-width="5" stroke-dasharray="3 5"/>
-     <g id="speedNeedle" class="needle">
-      <path d="M96 100 L100 28 L104 100Z" fill="#d8bd8d"/>
-      <circle cx="100" cy="100" r="7" fill="#d8bd8d"/>
-     </g>
-     <text x="100" y="140" text-anchor="middle" class="gauge-number" id="speed">0</text>
-     <text x="100" y="158" text-anchor="middle" class="gauge-unit">KM/H</text>
-    </svg>
-   </div>
-  </div>
-
-  <div class="cluster-bottom">
-   <div class="cluster-item"><small>FUEL LEVEL</small><strong id="fuel">85%</strong></div>
-   <div class="cluster-item"><small>OIL TEMP</small><strong id="oil">95°C</strong></div>
-   <div class="cluster-item"><small>BATTERY</small><strong id="battery">14.2 V</strong></div>
-   <div class="cluster-item"><small>ENGINE TEMP</small><strong id="engineTemp">90°C</strong></div>
-  </div>
-
-  <div class="indicator-row">
-   <span class="indicator" id="doorLight">▣ DOORS</span>
-   <span class="indicator" id="beltLight">◉ BELT</span>
-   <span class="indicator" id="oilLight">◉ OIL</span>
-   <span class="indicator" id="batteryLight">▰ BATTERY</span>
-   <span class="indicator">ABS</span>
-  </div>
+ <div class="card-grid">
+  <div class="tile"><h3>ENGINE</h3><p>V8 BITURBO</p></div>
+  <div class="tile"><h3>MODEL</h3><p>G 63</p></div>
+  <div class="tile"><h3>YEAR</h3><p>2027</p></div>
  </div>
-
- <div class="gear-buttons">
-  <button class="gear-btn active" onclick="changeGear('P',this)">P</button>
-  <button class="gear-btn" onclick="changeGear('R',this)">R</button>
-  <button class="gear-btn" onclick="changeGear('N',this)">N</button>
-  <button class="gear-btn" onclick="changeGear('D',this)">D</button>
- </div>
-
- <div class="cluster-controls">
-  <button class="action" onclick="changeSpeed(-10)">− SPEED</button>
-  <button class="action" onclick="changeSpeed(10)">+ SPEED</button>
-  <button class="action" onclick="resetDriving()">RESET</button>
- </div>
-
- <div class="cluster-controls">
-  <button class="action" onclick="toggleDoor()">DOORS</button>
-  <button class="action" onclick="toggleBelt()">SEAT BELT</button>
- </div>
-
- <p style="font-size:9px;color:#858b91;text-align:center;margin-top:12px">
- SIMULATION ONLY · NOT CONNECTED TO A REAL VEHICLE
- </p>
-</div>
-
-<!-- NAVIGATION -->
-<div class="page" id="navigation">
- <div class="title">Navigation</div>
- <div class="sub">DESTINATION & ROUTES</div>
- <div class="control">
-  <label>DESTINATION</label>
-  <input id="destination" placeholder="Enter destination..." style="width:100%;padding:14px;background:#090d10;color:white;border:1px solid #444;border-radius:8px">
-  <button class="action" onclick="navigate()">SEARCH</button>
- </div>
- <div class="control" style="text-align:center;padding:40px">
-  <div style="font-size:55px">⌖</div>
-  <div id="routeMessage" style="color:#c5a36d;margin-top:15px">Ready for navigation</div>
- </div>
-</div>
-
-<!-- MEDIA -->
-<div class="page" id="media">
- <div class="title">Media</div>
- <div class="sub">ENTERTAINMENT SYSTEM</div>
- <div class="control" style="text-align:center;padding:35px">
-  <div style="font-size:65px;color:#c5a36d">♫</div>
-  <h2 style="margin:20px">R PLAY MUSIC</h2>
-  <p style="color:#999">Your personal soundtrack</p><br>
-  <button class="action" onclick="music('Previous')">|◀</button>
-  <button class="action" onclick="music('Play / Pause')">▶ / ❚❚</button>
-  <button class="action" onclick="music('Next')">▶|</button>
-  <p id="musicStatus" style="margin-top:20px;color:#c5a36d">MEDIA READY</p>
-  <label style="display:block;margin-top:25px">VOLUME</label>
-  <input type="range" min="0" max="100" value="50" class="range">
- </div>
-</div>
-
-<!-- VEHICLE -->
-<div class="page" id="vehicle">
- <div class="title">Vehicle</div>
- <div class="sub">G-CLASS VEHICLE SETTINGS</div>
- <div class="tile-grid">
-  <div class="tile" onclick="notify('Vehicle information')"><span>🚙</span><strong>Vehicle Info</strong><small>Specifications</small></div>
-  <div class="tile" onclick="driveMode('COMFORT')"><span>◈</span><strong>Comfort</strong><small>Comfort driving</small></div>
-  <div class="tile" onclick="driveMode('SPORT')"><span>⚡</span><strong>Sport</strong><small>Sport driving</small></div>
-  <div class="tile" onclick="driveMode('INDIVIDUAL')"><span>⚙</span><strong>Individual</strong><small>Personal setup</small></div>
-  <div class="tile" onclick="notify('Off-road mode simulation')"><span>⛰</span><strong>Off-road</strong><small>Terrain settings</small></div>
-  <div class="tile" onclick="notify('Vehicle status: Ready')"><span>✓</span><strong>Status</strong><small>Vehicle condition</small></div>
- </div>
-</div>
-
-<!-- CLIMATE -->
-<div class="page" id="comfort">
- <div class="title">Climate Control</div>
- <div class="sub">PERSONAL COMFORT</div>
- <div class="control">
-  <label>TEMPERATURE</label>
-  <div style="font-size:38px;color:#d3b47b" id="tempValue">22°C</div>
-  <input type="range" min="16" max="30" value="22" class="range" oninput="changeTemp(this.value)">
- </div>
- <div class="tile-grid">
-  <div class="tile" onclick="notify('A/C toggled')"><span>❄</span><strong>Air Conditioning</strong></div>
-  <div class="tile" onclick="notify('Air circulation toggled')"><span>↻</span><strong>Air Circulation</strong></div>
-  <div class="tile" onclick="notify('Seat heating demo')"><span>♨</span><strong>Seat Heating</strong></div>
-  <div class="tile" onclick="notify('Ventilation demo')"><span>≋</span><strong>Ventilation</strong></div>
- </div>
-</div>
-
-<!-- SETTINGS -->
-<div class="page" id="settings">
- <div class="title">Settings</div>
- <div class="sub">SYSTEM PREFERENCES</div>
- <div class="control">
-  <label>SCREEN BRIGHTNESS</label>
-  <input type="range" min="30" max="100" value="85" class="range" oninput="document.querySelector('.content').style.filter='brightness('+this.value+'%)'">
- </div>
- <div class="control">
-  <label>AMBIENT LIGHTING</label>
-  <button class="action" onclick="ambient('#c5a36d')">GOLD</button>
-  <button class="action" onclick="ambient('#6496ce')">BLUE</button>
-  <button class="action" onclick="ambient('#bd6d78')">RED</button>
-  <button class="action" onclick="ambient('#8bb58c')">GREEN</button>
- </div>
- <div class="control">
-  <p style="line-height:2;color:#aaa;font-size:12px">
-   R PLAY VERSION: 8.0<br>
-   VEHICLE: G-CLASS 2027<br>
-   DISPLAY: DIGITAL COCKPIT<br>
-   SYSTEM: OPERATIONAL
-  </p>
- </div>
-</div>
-
 </section>
 
-<aside class="right-panel">
- <div class="panel-title">VEHICLE INFORMATION</div>
- <div class="box">OUTSIDE TEMPERATURE<strong>28°C</strong><small style="color:#999">AJMAN · UAE</small></div>
- <div class="panel-title">QUICK CONTROLS</div>
- <div class="box">DRIVE MODE<strong id="rightMode">COMFORT</strong></div>
- <div class="box">CLIMATE<strong id="rightTemp">22°C</strong></div>
- <div class="box">SYSTEM STATUS<strong style="color:#80b88b">● READY</strong></div>
-</aside>
+<section class="page" id="dashboard">
+ <div class="heading">
+  <h1>DIGITAL INSTRUMENT CLUSTER</h1>
+  <small>AMG PERFORMANCE</small>
+ </div>
+
+ <div class="dashboard">
+
+  <div class="panel gauge-panel">
+   <div class="gauge-title">VEHICLE SPEED</div>
+   <svg class="gauge" viewBox="0 0 300 245">
+    <path class="gauge-bg" d="M48 190 A105 105 0 1 1 252 190"/>
+    <path id="speedArc" class="gauge-progress" d="M48 190 A105 105 0 1 1 252 190" stroke-dasharray="0 330"/>
+    <g id="speedTicks"></g>
+    <line id="speedNeedle" class="needle" x1="150" y1="190" x2="150" y2="90"/>
+    <circle class="needle-dot" cx="150" cy="190" r="8"/>
+    <text id="speedValue" class="gauge-value" x="150" y="155">0</text>
+    <text class="gauge-unit" x="150" y="177">KM/H</text>
+   </svg>
+   <div class="gauge-bottom">CURRENT SPEED<br><strong id="speedText">0 KM/H</strong></div>
+  </div>
+
+  <div class="panel gauge-panel">
+   <div class="gauge-title">ENGINE RPM</div>
+   <svg class="gauge" viewBox="0 0 300 245">
+    <path class="gauge-bg" d="M48 190 A105 105 0 1 1 252 190"/>
+    <path id="rpmArc" class="gauge-progress" d="M48 190 A105 105 0 1 1 252 190"/>
+    <g id="rpmTicks"></g>
+    <line id="rpmNeedle" class="needle" x1="150" y1="190" x2="150" y2="90"/>
+    <circle class="needle-dot" cx="150" cy="190" r="8"/>
+    <text id="rpmValue" class="gauge-value" x="150" y="155">0.0</text>
+    <text class="gauge-unit" x="150" y="177">X 1000 RPM</text>
+   </svg>
+   <div class="gauge-bottom">ENGINE SPEED<br><strong id="rpmText">0 RPM</strong></div>
+  </div>
+
+  <div class="center-info">
+   <div class="panel">
+    <div class="gauge-title">TRANSMISSION</div>
+    <div class="gearbox">
+     <button class="gear active" onclick="setGear('P',this)">P</button>
+     <button class="gear" onclick="setGear('R',this)">R</button>
+     <button class="gear" onclick="setGear('N',this)">N</button>
+     <button class="gear" onclick="setGear('D',this)">D</button>
+    </div>
+    <p style="text-align:center;color:#999;font-size:12px">SELECTED GEAR: <b id="gearText" style="color:#c8a36a">P</b></p>
+    <button class="engine" id="engineBtn" onclick="toggleEngine()">START ENGINE</button>
+   </div>
+
+   <div class="panel">
+    <div class="gauge-title">VEHICLE STATUS</div>
+    <div class="metric"><span>ENGINE</span><strong id="engineStatus">OFF</strong></div>
+    <div class="metric"><span>FUEL LEVEL</span><strong id="fuelText">78%</strong></div>
+    <div class="progress"><i id="fuelBar" style="width:78%"></i></div>
+    <div class="metric"><span>ENGINE TEMP</span><strong id="tempText">70°C</strong></div>
+    <div class="metric"><span>OIL TEMP</span><strong>85°C</strong></div>
+    <div class="metric"><span>BATTERY</span><strong>14.2V</strong></div>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="controls">
+  <button class="control" onclick="changeSpeed(10)">＋ SPEED</button>
+  <button class="control" onclick="changeSpeed(-10)">－ SPEED</button>
+  <button class="control" onclick="toggleDoor()">🚪 DOORS</button>
+  <button class="control" onclick="toggleBelt()">▰ SEAT BELT</button>
+  <button class="control" onclick="changeMode('COMFORT')">COMFORT</button>
+  <button class="control" onclick="changeMode('SPORT')">SPORT</button>
+  <button class="control" onclick="changeMode('INDIVIDUAL')">INDIVIDUAL</button>
+  <button class="control" onclick="resetCar()">RESET</button>
+ </div>
+
+ <div class="card-grid">
+  <div class="tile"><h3>DOORS</h3><p id="doorText">CLOSED</p></div>
+  <div class="tile"><h3>SEAT BELT</h3><p id="beltText">FASTENED</p></div>
+  <div class="tile"><h3>DRIVE MODE</h3><p id="modeText">COMFORT</p></div>
+ </div>
+</section>
+
+<section class="page" id="vehicle">
+ <div class="heading"><h1>VEHICLE SETTINGS</h1><small>G 63 2027</small></div>
+ <div class="panel">
+  <div class="setting-row"><span>Vehicle model</span><strong>G 63 AMG</strong></div>
+  <div class="setting-row"><span>Engine</span><strong>V8 BITURBO</strong></div>
+  <div class="setting-row"><span>Transmission</span><strong>AMG SPEEDSHIFT</strong></div>
+  <div class="setting-row"><span>Drive mode</span><strong id="vehicleMode">COMFORT</strong></div>
+  <div class="setting-row"><span>Door status</span><strong id="vehicleDoors">CLOSED</strong></div>
+  <div class="setting-row"><span>Seat belt</span><strong id="vehicleBelt">FASTENED</strong></div>
+ </div>
+</section>
+
+<section class="page" id="climate">
+ <div class="heading"><h1>CLIMATE CONTROL</h1><small>AIR CONDITIONING</small></div>
+ <div class="panel" style="text-align:center">
+  <p style="color:#aaa;letter-spacing:3px">CABIN TEMPERATURE</p>
+  <h1 style="font-size:65px;color:#c8a36a" id="temperature">22°</h1>
+  <input type="range" min="16" max="30" value="22" oninput="document.getElementById('temperature').textContent=this.value+'°'">
+  <div class="controls">
+   <button class="control" onclick="adjustTemp(-1)">－ TEMPERATURE</button>
+   <button class="control" onclick="adjustTemp(1)">＋ TEMPERATURE</button>
+   <button class="control" onclick="fanMode('LOW')">FAN LOW</button>
+   <button class="control" onclick="fanMode('HIGH')">FAN HIGH</button>
+  </div>
+  <p id="fanStatus" style="color:#aaa">FAN: AUTO</p>
+ </div>
+</section>
+
+<section class="page" id="media">
+ <div class="heading"><h1>MEDIA CENTER</h1><small>R PLAY AUDIO</small></div>
+ <div class="panel" style="text-align:center;padding:50px 15px">
+  <div style="font-size:65px">♫</div>
+  <h2>R PLAY MEDIA</h2>
+  <p style="color:#999">YOUR DIGITAL MUSIC EXPERIENCE</p>
+  <button class="media-button" onclick="mediaMessage()">▶ PLAY</button>
+  <button class="control" onclick="mediaMessage()">Ⅱ PAUSE</button>
+  <p id="mediaStatus" style="color:#aaa;margin-top:25px">READY</p>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="heading"><h1>SYSTEM SETTINGS</h1><small>R PLAY 9.0</small></div>
+ <div class="panel">
+  <div class="setting-row"><span>Display theme</span>
+   <select onchange="changeTheme(this.value)">
+    <option value="#c8a36a">AMG GOLD</option>
+    <option value="#55aaff">ICE BLUE</option>
+    <option value="#d94b4b">RED</option>
+    <option value="#b58aff">PURPLE</option>
+   </select>
+  </div>
+  <div class="setting-row"><span>System version</span><strong>R PLAY 9.0</strong></div>
+  <div class="setting-row"><span>Vehicle</span><strong>G 63 2027</strong></div>
+  <div class="setting-row"><span>Display</span><strong>DIGITAL COCKPIT</strong></div>
+ </div>
+</section>
 
 </main>
+</div>
 
 <footer class="bottom">
- <button class="navitem active" onclick="showPage('home')">⌂ HOME</button>
- <button class="navitem" onclick="showPage('dashboard')">◉ DASHBOARD</button>
- <button class="navitem" onclick="showPage('navigation')">⌖ MAP</button>
- <button class="navitem" onclick="showPage('media')">♫ MEDIA</button>
- <button class="navitem" onclick="showPage('vehicle')">▣ VEHICLE</button>
- <button class="navitem" onclick="showPage('comfort')">❄ CLIMATE</button>
+ <span>R PLAY DIGITAL COCKPIT</span>
+ <span>G 63 AMG · 2027</span>
+ <span id="dateText">SYSTEM READY</span>
 </footer>
-
-<div class="toast" id="toast"></div>
 </div>
 
 <script>
-let currentSpeed=0;
-let engineOn=false;
-let fuel=85;
-let doorsOpen=false;
-let beltOn=false;
-let audioContext=null;
+let speed=0,rpm=0,engine=false,gear='P';
+let doors=false,belt=true,mode='COMFORT',fuel=78;
 
-function showPage(id){
+function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
-
- document.querySelectorAll('.sidebtn,.navitem').forEach(b=>b.classList.remove('active'));
- document.querySelectorAll('[onclick*="showPage"]').forEach(b=>{
-  if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
- });
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(button)button.classList.add('active');
 }
 
-function updateClock(){
- let now=new Date();
- let time=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
- document.getElementById('clock').textContent=time;
- document.getElementById('dashClock').textContent=time;
+function point(angle){
+ let rad=angle*Math.PI/180;
+ return {x:150+100*Math.cos(rad),y:190+100*Math.sin(rad)};
 }
-setInterval(updateClock,1000);
-updateClock();
-
-function notify(message){
- let t=document.getElementById('toast');
- t.textContent=message;
- t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',2200);
-}
-
-function changeGear(gear,button){
- if(gear==='D'&&!engineOn){
-  notify('Start the engine first');
-  return;
+function drawTicks(id,max,labelStep){
+ let group=document.getElementById(id);
+ for(let i=0;i<=max;i++){
+  let angle=180+(i/max)*180;
+  let a=point(angle);
+  let b=point(angle);
+  let rad=angle*Math.PI/180;
+  let inner=78;
+  let x1=150+inner*Math.cos(rad),y1=190+inner*Math.sin(rad);
+  let x2=150+91*Math.cos(rad),y2=190+91*Math.sin(rad);
+  let line=document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1',x1);line.setAttribute('y1',y1);
+  line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+  line.setAttribute('class','tick');group.appendChild(line);
+  if(i%labelStep===0){
+   let t=document.createElementNS('http://www.w3.org/2000/svg','text');
+   let tx=150+62*Math.cos(rad),ty=190+62*Math.sin(rad)+5;
+   t.setAttribute('x',tx);t.setAttribute('y',ty);
+   t.setAttribute('class','gauge-number');
+   t.textContent=id==='speedTicks'?i*20:i;
+   group.appendChild(t);
+  }
  }
- if(gear!=='D')changeSpeed(-currentSpeed);
- document.getElementById('gearDisplay').textContent=gear;
- document.querySelectorAll('.gear-btn').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- notify('Gear: '+gear);
 }
+drawTicks('speedTicks',12,2);
+drawTicks('rpmTicks',8,1);
 
-function updateGauges(){
- document.getElementById('speed').textContent=currentSpeed;
- let rpm=engineOn?(0.8+currentSpeed/65):0;
- document.getElementById('rpm').textContent=rpm.toFixed(1);
-
- let speedAngle=-135+(currentSpeed/240)*270;
- let rpmAngle=-135+(rpm/7)*270;
- document.getElementById('speedNeedle').style.transform='rotate('+speedAngle+'deg)';
- document.getElementById('rpmNeedle').style.transform='rotate('+rpmAngle+'deg)';
+function setNeedle(id,value,max){
+ let angle=180+(Math.max(0,Math.min(value,max))/max)*180;
+ let p=point(angle);
+ let needle=document.getElementById(id);
+ needle.setAttribute('x2',p.x);needle.setAttribute('y2',p.y);
 }
-
-function changeSpeed(amount){
- let gear=document.getElementById('gearDisplay').textContent;
- if(!engineOn){notify('Start the engine first');return;}
- if(gear!=='D'&&amount>0){notify('Select D first');return;}
- currentSpeed=Math.max(0,Math.min(240,currentSpeed+amount));
- if(amount>0&&currentSpeed>0){
-  fuel=Math.max(0,fuel-0.1);
-  document.getElementById('fuel').textContent=Math.round(fuel)+'%';
- }
- updateGauges();
+function update(){
+ rpm=engine?(speed===0?0.9:Math.min(7.5,0.9+speed/35)):0;
+ document.getElementById('speedValue').textContent=speed;
+ document.getElementById('speedText').textContent=speed+' KM/H';
+ document.getElementById('rpmValue').textContent=rpm.toFixed(1);
+ document.getElementById('rpmText').textContent=Math.round(rpm*1000)+' RPM';
+ setNeedle('speedNeedle',speed,240);
+ setNeedle('rpmNeedle',rpm,8);
+ document.getElementById('speedArc').style.strokeDasharray=(speed/240*330)+' 330';
+ document.getElementById('rpmArc').style.strokeDasharray=(rpm/8*330)+' 330';
+ document.getElementById('engineStatus').textContent=engine?'RUNNING':'OFF';
+ document.getElementById('engineBtn').textContent=engine?'STOP ENGINE':'START ENGINE';
+ document.getElementById('fuelText').textContent=fuel+'%';
+ document.getElementById('fuelBar').style.width=fuel+'%';
+ document.getElementById('tempText').textContent=engine?'90°C':'70°C';
 }
-
-function resetDriving(){
- currentSpeed=0;
- document.getElementById('gearDisplay').textContent='P';
- document.querySelectorAll('.gear-btn').forEach(b=>b.classList.remove('active'));
- document.querySelector('.gear-btn').classList.add('active');
- updateGauges();
- notify('Dashboard reset');
+function toggleEngine(){
+ engine=!engine;
+ if(!engine){speed=0;gear='P';updateGear();}
+ update();
+ beep(engine?660:330);
 }
-
-function changeEngineSound(){
+function beep(frequency){
  try{
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  let osc=audioContext.createOscillator();
-  let gain=audioContext.createGain();
-  osc.type='sawtooth';
-  osc.frequency.setValueAtTime(65,audioContext.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(35,audioContext.currentTime+1.3);
-  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+.08);
-  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+1.5);
-  osc.connect(gain);
-  gain.connect(audioContext.destination);
-  osc.start();
-  osc.stop(audioContext.currentTime+1.5);
+  let ctx=new(window.AudioContext||window.webkitAudioContext)();
+  let osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.frequency.value=frequency;osc.type='sine';
+  gain.gain.setValueAtTime(.12,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.35);
  }catch(e){}
 }
-
-function toggleEngine(){
- engineOn=!engineOn;
- document.getElementById('engineStatus').textContent=engineOn?'● ENGINE RUNNING':'● ENGINE OFF';
- document.getElementById('engineButton').textContent=engineOn?'STOP ENGINE':'START ENGINE';
- document.getElementById('engineStatus').style.color=engineOn?'#83bb8c':'#e2b76d';
-
- if(engineOn){
-  changeEngineSound();
-  notify('Engine started');
- }else{
-  currentSpeed=0;
-  document.getElementById('gearDisplay').textContent='P';
-  document.querySelectorAll('.gear-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelector('.gear-btn').classList.add('active');
-  notify('Engine stopped');
- }
- updateGauges();
+function changeSpeed(amount){
+ if(!engine){alert('START ENGINE FIRST');return}
+ if(gear!=='D'&&gear!=='R'){alert('SELECT D OR R');return}
+ speed=Math.max(0,Math.min(240,speed+amount));
+ if(gear==='R')speed=Math.max(0,speed);
+ fuel=Math.max(1,fuel-(amount>0?.2:0));
+ update();
 }
-
+function setGear(value,button){
+ if(!engine&&value!=='P'){alert('START ENGINE FIRST');return}
+ if(speed>0){alert('STOP THE VEHICLE FIRST');return}
+ gear=value;updateGear();
+}
+function updateGear(){
+ document.querySelectorAll('.gear').forEach(b=>{
+  b.classList.toggle('active',b.textContent===gear);
+ });
+ document.getElementById('gearText').textContent=gear;
+}
 function toggleDoor(){
- doorsOpen=!doorsOpen;
- let light=document.getElementById('doorLight');
- light.classList.toggle('danger',doorsOpen);
- light.textContent=doorsOpen?'▣ DOOR OPEN':'▣ DOORS CLOSED';
- notify(doorsOpen?'Door open':'Doors closed');
+ doors=!doors;
+ let v=doors?'OPEN':'CLOSED';
+ document.getElementById('doorText').textContent=v;
+ document.getElementById('vehicleDoors').textContent=v;
 }
-
 function toggleBelt(){
- beltOn=!beltOn;
- let light=document.getElementById('beltLight');
- light.classList.toggle('on',beltOn);
- light.classList.toggle('danger',!beltOn);
- light.textContent=beltOn?'◉ BELT ON':'◉ BELT OFF';
- notify(beltOn?'Seat belt fastened':'Seat belt unfastened');
+ belt=!belt;
+ let v=belt?'FASTENED':'UNFASTENED';
+ document.getElementById('beltText').textContent=v;
+ document.getElementById('vehicleBelt').textContent=v;
 }
-
-function driveMode(mode){
- document.getElementById('homeMode').textContent=mode;
- document.getElementById('rightMode').textContent=mode;
- notify('Drive mode: '+mode);
+function changeMode(value){
+ mode=value;
+ document.getElementById('modeText').textContent=value;
+ document.getElementById('vehicleMode').textContent=value;
 }
-
-function changeTemp(value){
- document.getElementById('tempValue').textContent=value+'°C';
- document.getElementById('rightTemp').textContent=value+'°C';
+function resetCar(){
+ speed=0;engine=false;gear='P';fuel=78;
+ updateGear();update();
 }
-
-function music(action){
- document.getElementById('musicStatus').textContent=action.toUpperCase();
+function adjustTemp(v){
+ let el=document.getElementById('temperature');
+ let n=parseInt(el.textContent)+v;
+ el.textContent=Math.max(16,Math.min(30,n))+'°';
 }
-
-function ambient(color){
- document.querySelector('.logo').style.color=color;
- document.querySelectorAll('.title').forEach(el=>el.style.color=color);
- notify('Ambient lighting changed');
+function fanMode(v){
+ document.getElementById('fanStatus').textContent='FAN: '+v;
 }
-
-function navigate(){
- let destination=document.getElementById('destination').value.trim();
- if(!destination){notify('Enter a destination');return;}
- document.getElementById('routeMessage').textContent='Destination: '+destination;
- notify('Destination saved in demo');
+function mediaMessage(){
+ document.getElementById('mediaStatus').textContent='MEDIA DEMO';
 }
-
-updateGauges();
+function changeTheme(color){
+ document.documentElement.style.setProperty('--gold',color);
+ document.querySelectorAll('.gauge-progress,.needle,.needle-dot').forEach(el=>el.style.stroke=color);
+ document.querySelectorAll('.engine,.gear.active').forEach(el=>{
+  el.style.background=color;el.style.borderColor=color;
+ });
+}
+function clock(){
+ let d=new Date();
+ document.getElementById('clock').textContent=d.toLocaleTimeString([],{
+  hour:'2-digit',minute:'2-digit'
+ });
+ document.getElementById('dateText').textContent=d.toLocaleDateString();
+}
+setInterval(clock,1000);clock();update();
 </script>
 </body>
 </html>
